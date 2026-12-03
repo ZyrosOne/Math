@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapitre 3 : Fonctions — Étude graphique &amp; algébrique (Seconde)</title>
+<meta name="description" content="Plateforme interactive de révision pour la Seconde : étude graphique et algébrique de fonctions, parité, courbe représentative et tableau de signes.">
+<meta name="theme-color" content="#2354C7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<style>
+:root{
+  --paper:#FBFBF6;
+  --paper-raised:#FFFFFF;
+  --paper-alt:#F4F5EE;
+  --ink:#1E2330;
+  --ink-soft:#4B5163;
+  --ink-muted:#6C7388;
+  --blue:#2354C7;
+  --blue-soft:#E8EEFC;
+  --green:#1F8A5F;
+  --green-soft:#E5F5EE;
+  --red:#D64550;
+  --red-soft:#FCE9EA;
+  --amber:#B9770E;
+  --amber-soft:#FBF0DD;
+  --purple:#6B46C1;
+  --purple-soft:#EFE9FA;
+  --grid-line:#E1E6F0;
+  --border:#DCE1EC;
+  --margin-rule:#E0949B;
+  --shadow:0 1px 2px rgba(30,35,48,.05), 0 6px 16px rgba(30,35,48,.05);
+  --radius:14px;
+  --mono:ui-monospace,'SF Mono','Roboto Mono','Cascadia Mono',Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mathfont:'STIX Two Text','Cambria Math',Georgia,'Times New Roman',serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --paper:#13161E;
+  --paper-raised:#1B1F2B;
+  --paper-alt:#222736;
+  --ink:#E9ECF4;
+  --ink-soft:#B0B7CC;
+  --ink-muted:#858DA6;
+  --blue:#7FA3F0;
+  --blue-soft:#1D2A48;
+  --green:#5FC79A;
+  --green-soft:#163329;
+  --red:#F0808A;
+  --red-soft:#3B1E22;
+  --amber:#E5B254;
+  --amber-soft:#382C14;
+  --purple:#B794F4;
+  --purple-soft:#2B2042;
+  --grid-line:#222634;
+  --border:#2E3446;
+  --margin-rule:#75373E;
+  --shadow:0 1px 3px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#13161E; --paper-raised:#1B1F2B; --paper-alt:#222736;
+    --ink:#E9ECF4; --ink-soft:#B0B7CC; --ink-muted:#858DA6;
+    --blue:#7FA3F0; --blue-soft:#1D2A48;
+    --green:#5FC79A; --green-soft:#163329;
+    --red:#F0808A; --red-soft:#3B1E22;
+    --amber:#E5B254; --amber-soft:#382C14;
+    --purple:#B794F4; --purple-soft:#2B2042;
+    --grid-line:#222634; --border:#2E3446; --margin-rule:#75373E;
+    --shadow:0 1px 3px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.58;
+  color:var(--ink);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+}
+h1,h2,h3,h4{font-weight:700;line-height:1.25;margin:0 0 6px;color:var(--ink);}
+p{margin:0 0 10px;}
+ul,ol{margin:0 0 10px;padding-left:20px;}
+li{margin-bottom:4px;}
+button,input{font-family:inherit;}
+button{cursor:pointer;}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:2px;
+}
+
+/* ---------- Layout ---------- */
+.shell{
+  max-width:1040px;
+  margin:0 auto;
+  padding:76px 16px 96px;
+}
+.topbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  margin:0;
+  padding:10px 16px;
+}
+.topbar-inner{
+  max-width:1040px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px;}
+.brand-badge{
+  width:38px;height:38px;border-radius:11px;
+  background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(35,84,199,.28);
+}
+.brand-text{min-width:0;}
+.brand-text h1{font-size:1.02rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand-text span{display:block;font-size:.76rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.desktop-nav{display:none;gap:4px;background:var(--paper-raised);padding:4px;border-radius:12px;border:1px solid var(--border);}
+.desktop-nav button{
+  border:none;background:none;color:var(--ink-soft);
+  padding:7px 12px;border-radius:9px;font-size:.86rem;font-weight:600;
+  transition:background .15s,color .15s;
+}
+.desktop-nav button:hover{color:var(--ink);background:var(--paper-alt);}
+.desktop-nav button.active{background:var(--blue);color:#fff;}
+
+.iconbtn{
+  border:1px solid var(--border);background:var(--paper-raised);
+  width:40px;height:40px;border-radius:11px;font-size:1.05rem;
+  display:flex;align-items:center;justify-content:center;color:var(--ink);
+  flex-shrink:0;
+}
+.iconbtn:active{transform:scale(.95);}
+
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  display:flex;justify-content:space-around;
+  background:var(--paper-raised);
+  border-top:1px solid var(--border);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+}
+.tabbtn{
+  background:none;border:none;flex:1;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--ink-soft);font-size:.69rem;font-weight:600;
+  padding:5px 4px;border-radius:10px;min-height:44px;justify-content:center;
+}
+.tabbtn .ico{font-size:1.2rem;line-height:1;}
+.tabbtn.active{color:var(--blue);background:var(--blue-soft);}
+
+@media(min-width:820px){
+  .desktop-nav{display:flex;}
+  .tabbar{display:none;}
+  .shell{padding:84px 24px 48px;}
+  .topbar{padding:12px 24px;}
+}
+
+.view{display:none;animation:fadein .2s ease;}
+.view.active{display:block;}
+@keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.view{animation:none;}*{scroll-behavior:auto!important;transition:none!important;}}
+
+/* ---------- Cards & Callouts ---------- */
+.card{
+  background:var(--paper-raised);
+  border:1px solid var(--border);
+  border-left:4px solid var(--margin-rule);
+  border-radius:6px var(--radius) var(--radius) 6px;
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin-bottom:16px;
+}
+.card.plain{border-left:1px solid var(--border);border-radius:var(--radius);}
+.card.blue{border-left-color:var(--blue);}
+.card.green{border-left-color:var(--green);}
+.card.amber{border-left-color:var(--amber);}
+.card.red{border-left-color:var(--red);}
+.card.purple{border-left-color:var(--purple);}
+
+.section-head{margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;}
+.section-head h2{font-size:1.38rem;margin:0;}
+.section-head p{color:var(--ink-soft);font-size:.9rem;margin:2px 0 0;}
+
+/* Badges & Pills */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.73rem;font-weight:700;letter-spacing:.01em;
+  border-radius:999px;padding:3px 10px;
+  background:var(--blue-soft);color:var(--blue);
+}
+.badge.green{background:var(--green-soft);color:var(--green);}
+.badge.amber{background:var(--amber-soft);color:var(--amber);}
+.badge.red{background:var(--red-soft);color:var(--red);}
+.badge.purple{background:var(--purple-soft);color:var(--purple);}
+.badge.neutral{background:var(--paper-alt);color:var(--ink-soft);border:1px solid var(--border);}
+
+/* Course Boxes */
+.box{
+  border-radius:12px;padding:14px 16px;margin:12px 0;
+  border:1px solid var(--border);background:var(--paper-raised);
+}
+.box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.box-title{font-weight:700;font-size:.94rem;display:flex;align-items:center;gap:6px;}
+.box.def{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 28%,transparent);}
+.box.def .box-title{color:var(--blue);}
+.box.prop{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 28%,transparent);}
+.box.prop .box-title{color:var(--green);}
+.box.warn{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 28%,transparent);}
+.box.warn .box-title{color:var(--red);}
+.box.note{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 28%,transparent);}
+.box.note .box-title{color:var(--amber);}
+.box.comp{background:var(--purple-soft);border-color:color-mix(in srgb,var(--purple) 28%,transparent);}
+.box.comp .box-title{color:var(--purple);}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0;}
+
+/* ---------- Math Formatting ---------- */
+.math{font-family:var(--mathfont);font-size:1.06em;letter-spacing:.01em;}
+.math i{font-style:italic;}
+.formula-block{
+  font-family:var(--mathfont);
+  background:var(--paper-alt);
+  border:1px solid var(--border);
+  border-left:3.5px solid var(--blue);
+  border-radius:10px;
+  padding:12px 14px;
+  margin:10px 0;
+  font-size:1.08rem;
+  display:flex;align-items:center;flex-wrap:wrap;gap:.35em;
+  line-height:1.4;
+  max-width:100%;
+}
+.frac{
+  display:inline-flex;flex-direction:column;vertical-align:middle;
+  text-align:center;line-height:1.08;margin:0 .14em;font-size:.94em;
+}
+.frac .num{padding:0 .22em .14em;border-bottom:1.5px solid currentColor;}
+.frac .den{padding:.14em .22em 0;}
+.sys{
+  display:inline-flex;align-items:center;gap:6px;vertical-align:middle;
+}
+.sys-brace{
+  font-size:2.1em;font-weight:300;line-height:.85;font-family:var(--sans);
+}
+.sys-lines{display:flex;flex-direction:column;gap:2px;text-align:left;}
+
+/* ---------- Sign Tables & Value Tables ---------- */
+.table-scroll{width:100%;overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch;}
+.sign-table{
+  width:100%;min-width:270px;border-collapse:collapse;
+  background:var(--paper-raised);
+  font-family:var(--mathfont);
+  font-size:1rem;
+  border:1.5px solid var(--ink-soft);
+}
+.sign-table th,.sign-table td{
+  border:1px solid var(--border);
+  padding:8px 6px;text-align:center;vertical-align:middle;
+}
+.sign-table th.col-label{
+  width:22%;min-width:74px;background:var(--paper-alt);
+  font-weight:700;border-right:1.5px solid var(--ink-soft);
+}
+.sign-table tr.x-row{border-bottom:1.5px solid var(--ink-soft);background:var(--paper-alt);}
+.sign-table td.inf-l{text-align:left;padding-left:10px;}
+.sign-table td.inf-r{text-align:right;padding-right:10px;}
+.sign-table td.z-col{position:relative;width:44px;padding:6px 2px;}
+.sign-table tr.sign-row td.z-col::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;
+  border-left:1.5px solid var(--ink-soft);z-index:0;
+}
+.sign-table tr.sign-row td.z-col .z-pill{
+  position:relative;z-index:1;background:var(--paper-raised);
+  padding:1px 5px;font-weight:700;border-radius:4px;
+}
+.sign-plus{color:var(--green);font-weight:700;font-size:1.15rem;}
+.sign-minus{color:var(--red);font-weight:700;font-size:1.15rem;}
+
+.val-table{
+  width:100%;border-collapse:collapse;font-family:var(--mathfont);font-size:.96rem;
+  background:var(--paper-raised);border:1.5px solid var(--ink-soft);
+}
+.val-table th,.val-table td{border:1px solid var(--border);padding:7px 8px;text-align:center;}
+.val-table th{background:var(--paper-alt);font-weight:700;}
+.val-table td.clickable-col,.val-table th.clickable-col{cursor:pointer;transition:background .15s;}
+.val-table td.active-col,.val-table th.active-col{background:var(--blue-soft);color:var(--blue);font-weight:700;}
+
+/* ---------- Buttons & Controls ---------- */
+.btn{
+  border:none;border-radius:11px;padding:11px 16px;
+  font-size:.92rem;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .1s,opacity .15s,background .15s;
+  min-height:42px;
+}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{filter:brightness(1.06);}
+.btn-primary:disabled{opacity:.42;cursor:not-allowed;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-soft{background:var(--paper-alt);color:var(--ink);border:1px solid var(--border);}
+.btn-soft:hover{background:var(--border);}
+.btn-sm{padding:7px 12px;font-size:.83rem;min-height:36px;border-radius:9px;}
+.btn-block{width:100%;}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;}
+.chip{
+  border:1px solid var(--border);background:var(--paper-raised);color:var(--ink-soft);
+  padding:7px 12px;border-radius:999px;font-size:.83rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;
+}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+.chip.done:not(.active){border-color:var(--green);color:var(--green);background:var(--green-soft);}
+
+/* ---------- Dashboard ---------- */
+.hero{
+  background:linear-gradient(135deg, #2354C7 0%, #3767D6 100%);
+  color:#fff;border-radius:var(--radius);padding:22px 20px;
+  box-shadow:var(--shadow);margin-bottom:16px;
+}
+.hero h2{color:#fff;font-size:1.35rem;margin-bottom:6px;}
+.hero p{color:rgba(255,255,255,.92);font-size:.93rem;max-width:65ch;margin-bottom:14px;}
+.hero-progress-wrap{background:rgba(255,255,255,.18);border-radius:999px;height:10px;overflow:hidden;margin-bottom:6px;}
+.hero-progress-bar{height:100%;background:#5FC79A;border-radius:999px;transition:width .35s ease;}
+.hero-progress-meta{display:flex;justify-content:space-between;font-size:.8rem;color:rgba(255,255,255,.9);font-weight:600;}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+.kpi{
+  background:var(--paper-raised);border:1px solid var(--border);border-radius:12px;
+  padding:12px 10px;text-align:center;box-shadow:var(--shadow);
+}
+.kpi b{display:block;font-size:1.3rem;color:var(--blue);line-height:1.2;}
+.kpi span{font-size:.76rem;color:var(--ink-soft);}
+@media(max-width:460px){.kpi-grid{grid-template-columns:1fr 1fr 1fr;gap:8px;}.kpi{padding:10px 6px;}.kpi b{font-size:1.1rem;}}
+
+.notion-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px;}
+@media(min-width:680px){.notion-grid{grid-template-columns:1fr 1fr;}}
+.notion-tile{
+  background:var(--paper-raised);border:1px solid var(--border);border-left:4px solid var(--blue);
+  border-radius:6px 12px 12px 6px;padding:14px 15px;text-align:left;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+  transition:transform .12s,box-shadow .12s;color:var(--ink);
+}
+.notion-tile:hover{transform:translateY(-2px);}
+.notion-tile.mastered{border-left-color:var(--green);}
+.notion-tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.notion-tile h3{font-size:.98rem;margin:0;}
+.notion-tile p{font-size:.83rem;color:var(--ink-soft);margin:0;}
+
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+@media(max-width:600px){.action-grid{grid-template-columns:1fr;}}
+.action-tile{
+  background:var(--paper-raised);border:1px solid var(--border);border-radius:12px;
+  padding:14px;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);color:var(--ink);
+}
+.action-tile .ico{font-size:1.5rem;flex-shrink:0;}
+.action-tile b{display:block;font-size:.94rem;}
+.action-tile span{display:block;font-size:.8rem;color:var(--ink-soft);}
+
+/* ---------- Interactive Labs & SVG ---------- */
+.lab-card{
+  background:var(--paper-alt);border:1px solid var(--border);border-radius:12px;
+  padding:14px;margin:12px 0;
+}
+.lab-layout{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;}
+@media(min-width:740px){.lab-layout{grid-template-columns:1.15fr .85fr;}}
+.svg-wrap{
+  background:var(--paper-raised);border:1px solid var(--border);border-radius:10px;
+  padding:6px;overflow:hidden;
+}
+.svg-wrap svg{display:block;width:100%;height:auto;max-height:300px;}
+.slider-row{display:flex;align-items:center;gap:10px;margin:8px 0;}
+.slider-row label{font-size:.86rem;font-weight:600;min-width:95px;}
+.slider-row input[type="range"]{flex:1;accent-color:var(--blue);height:24px;}
+.slider-val{
+  font-family:var(--mono);font-size:.86rem;font-weight:700;
+  background:var(--paper-raised);border:1px solid var(--border);
+  border-radius:7px;padding:3px 8px;min-width:48px;text-align:center;
+}
+.readout{
+  background:var(--paper-raised);border:1px solid var(--border);border-radius:9px;
+  padding:10px 12px;font-size:.9rem;margin-top:8px;
+}
+
+.machine-diagram{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:14px 8px;background:var(--paper-raised);border:1px solid var(--border);border-radius:10px;
+}
+.machine-oval{
+  border:2px solid var(--blue);background:var(--blue-soft);color:var(--ink);
+  border-radius:999px;padding:10px 18px;text-align:center;min-width:118px;
+}
+.machine-oval small{display:block;font-size:.72rem;color:var(--ink-soft);}
+.machine-oval b{font-family:var(--mathfont);font-size:1.1rem;}
+.machine-arrow{font-family:var(--mathfont);font-size:1.25rem;font-weight:700;color:var(--blue);text-align:center;}
+
+.course-nav-footer{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--border);
+}
+
+/* ---------- Exercises & Quiz ---------- */
+.exo-input-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.exo-input-row input{
+  flex:1;min-width:160px;border:1.5px solid var(--border);border-radius:10px;
+  padding:10px 12px;font-size:.96rem;background:var(--paper-raised);color:var(--ink);
+  font-family:var(--mono);
+}
+.choice-btn{
+  display:block;width:100%;text-align:left;
+  padding:12px 14px;margin-bottom:8px;
+  border-radius:11px;border:1.5px solid var(--border);
+  background:var(--paper-raised);color:var(--ink);
+  font-size:.94rem;line-height:1.45;
+  transition:border-color .15s,background .15s;
+}
+.choice-btn:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft);}
+.choice-btn.correct{border-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:600;}
+.choice-btn.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:600;}
+.choice-btn:disabled{cursor:default;}
+
+.feedback{
+  border-radius:10px;padding:11px 13px;font-size:.9rem;margin-top:10px;
+  border:1px solid transparent;display:none;
+}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 35%,transparent);color:var(--ink);}
+.feedback.ko{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,transparent);color:var(--ink);}
+.step-item{
+  border-left:3px solid var(--blue);padding:6px 0 6px 12px;margin:8px 0;
+  font-size:.91rem;display:none;
+}
+.step-item.show{display:block;}
+
+/* Interactive Sign Table Exercise */
+.sign-toggle-btn{
+  min-width:56px;min-height:38px;border-radius:8px;border:1.5px dashed var(--blue);
+  background:var(--blue-soft);color:var(--blue);font-size:1.15rem;font-weight:700;
+  font-family:var(--mathfont);
+}
+.sign-toggle-btn[data-val="+"]{border-style:solid;border-color:var(--green);background:var(--green-soft);color:var(--green);}
+.sign-toggle-btn[data-val="-"]{border-style:solid;border-color:var(--red);background:var(--red-soft);color:var(--red);}
+.root-mini-input{
+  width:72px;text-align:center;padding:5px 6px;border-radius:7px;
+  border:1.5px solid var(--blue);background:var(--paper-raised);color:var(--ink);
+  font-family:var(--mono);font-size:.9rem;font-weight:700;
+}
+
+/* Quiz progress & breakdown */
+.progress-bar-outer{height:9px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:12px;}
+.progress-bar-inner{height:100%;background:var(--blue);border-radius:999px;transition:width .25s ease;}
+.bilan-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:10px;background:var(--paper-alt);margin-bottom:8px;
+  border:1px solid var(--border);
+}
+
+/* Revision grid */
+.rev-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:740px){.rev-grid{grid-template-columns:1fr 1fr;}}
+
+/* Print rules */
+@media print{
+  body{background:#fff!important;color:#000!important;}
+  .topbar,.tabbar,.no-print{display:none!important;}
+  .view{display:none!important;}
+  #fiche{display:block!important;}
+  .card,.box{box-shadow:none!important;break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">📈</div>
+      <div class="brand-text">
+        <h1>Chapitre 3 : Fonctions — Seconde</h1>
+        <span>Étude graphique et algébrique · Cours &amp; Entraînement</span>
+      </div>
+    </div>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <button type="button" data-nav="dashboard" class="active">Tableau de bord</button>
+      <button type="button" data-nav="cours">Cours</button>
+      <button type="button" data-nav="exercices">Exercices</button>
+      <button type="button" data-nav="quiz">Quiz</button>
+      <button type="button" data-nav="fiche">Fiche mémo</button>
+    </nav>
+    <button type="button" class="iconbtn" id="themeToggle" aria-label="Changer de thème clair ou sombre" title="Thème clair / sombre">🌙</button>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ==================== 1. TABLEAU DE BORD ==================== -->
+  <section class="view active" id="dashboard" aria-labelledby="dash-title">
+    <div class="hero">
+      <span class="badge" style="background:rgba(255,255,255,.2);color:#fff;margin-bottom:8px;">Seconde générale · Mathématiques</span>
+      <h2 id="dash-title">Chapitre 3 : Étude graphique et algébrique de fonctions</h2>
+      <p>Maîtrise le vocabulaire des fonctions, la courbe représentative, la parité (paire / impaire) et les tableaux de signes, pas à pas avec des graphiques interactifs.</p>
+      <div class="hero-progress-wrap"><div class="hero-progress-bar" id="dashProgressBar" style="width:0%"></div></div>
+      <div class="hero-progress-meta">
+        <span>Progression globale du chapitre</span>
+        <span id="dashProgressPct">0%</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><b id="kpiNotions">0/6</b><span>Notions maîtrisées</span></div>
+      <div class="kpi"><b id="kpiExos">0</b><span>Exercices réussis</span></div>
+      <div class="kpi"><b id="kpiQuiz">–</b><span>Meilleur Quiz final</span></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Parcours du chapitre (6 notions)</h2>
+        <p>Clique sur une notion pour accéder au cours complet, aux schémas interactifs et aux exercices.</p>
+      </div>
+    </div>
+    <div class="notion-grid" id="dashNotionGrid"></div>
+
+    <div class="section-head" style="margin-top:8px;">
+      <div><h2>Accès rapide</h2></div>
+    </div>
+    <div class="action-grid">
+      <button type="button" class="action-tile" data-nav="exercices">
+        <span class="ico">✍️</span>
+        <div><b>S'entraîner</b><span>Exercices progressifs &amp; tableaux interactifs</span></div>
+      </button>
+      <button type="button" class="action-tile" data-nav="quiz">
+        <span class="ico">❓</span>
+        <div><b>Se tester</b><span>Quiz par notion ou bilan complet</span></div>
+      </button>
+      <button type="button" class="action-tile" data-nav="fiche">
+        <span class="ico">📎</span>
+        <div><b>Fiche de révision</b><span>Définitions, méthodes &amp; pièges à éviter</span></div>
+      </button>
+    </div>
+
+    <div class="box note">
+      <div class="box-head">
+        <span class="box-title">💡 Réflexe clé avant le contrôle</span>
+        <span class="badge amber">Astuce</span>
+      </div>
+      <p id="dashTipText"></p>
+    </div>
+
+    <div style="text-align:right;margin-top:8px;">
+      <button type="button" class="btn btn-soft btn-sm" id="resetProgressBtn">Réinitialiser ma progression</button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. COURS INTERACTIF ==================== -->
+  <section class="view" id="cours" aria-labelledby="cours-title">
+    <div class="section-head">
+      <div>
+        <h2 id="cours-title">📘 Cours interactif</h2>
+        <p>Chaque notion associe fidèlement les encadrés de ton cours à des manipulations visuelles.</p>
+      </div>
+    </div>
+
+    <div class="chip-row" id="courseSelector" role="tablist" aria-label="Notions du cours"></div>
+    <div id="courseContent"></div>
+  </section>
+
+  <!-- ==================== 3. EXERCICES ==================== -->
+  <section class="view" id="exercices" aria-labelledby="exo-title">
+    <div class="section-head">
+      <div>
+        <h2 id="exo-title">✍️ Exercices progressifs</h2>
+        <p>Exercices issus du cours et du cahier + séries générées à l'infini. Correction détaillée et diagnostic des erreurs.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="regenExosBtn">🔄 Nouveaux exercices</button>
+    </div>
+
+    <div class="card plain" style="padding:12px 14px;">
+      <div style="font-size:.82rem;font-weight:700;color:var(--ink-soft);margin-bottom:6px;">Filtrer par notion :</div>
+      <div class="chip-row" id="exoFilterNotion" style="margin-bottom:10px;"></div>
+      <div style="font-size:.82rem;font-weight:700;color:var(--ink-soft);margin-bottom:6px;">Filtrer par difficulté :</div>
+      <div class="chip-row" id="exoFilterDiff" style="margin-bottom:0;"></div>
+    </div>
+
+    <div id="exoContainer"></div>
+  </section>
+
+  <!-- ==================== 4. QUIZ ==================== -->
+  <section class="view" id="quiz" aria-labelledby="quiz-title">
+    <div class="section-head">
+      <div>
+        <h2 id="quiz-title">❓ Quiz d'évaluation</h2>
+        <p>Choisis un quiz ciblé sur une notion (5 questions) ou le quiz complet du chapitre (12 questions).</p>
+      </div>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- ==================== 5. FICHE DE RÉVISION ==================== -->
+  <section class="view" id="fiche" aria-labelledby="fiche-title">
+    <div class="section-head">
+      <div>
+        <h2 id="fiche-title">📎 Fiche de révision — Chapitre 3</h2>
+        <p>L'essentiel à connaître parfaitement le jour de l'évaluation.</p>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm no-print" id="printFicheBtn">🖨️ Imprimer / PDF</button>
+    </div>
+    <div id="ficheContent"></div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="Navigation mobile">
+  <button type="button" class="tabbtn active" data-nav="dashboard"><span class="ico">🏠</span>Accueil</button>
+  <button type="button" class="tabbtn" data-nav="cours"><span class="ico">📘</span>Cours</button>
+  <button type="button" class="tabbtn" data-nav="exercices"><span class="ico">✍️</span>Exos</button>
+  <button type="button" class="tabbtn" data-nav="quiz"><span class="ico">❓</span>Quiz</button>
+  <button type="button" class="tabbtn" data-nav="fiche"><span class="ico">📎</span>Mémo</button>
+</nav>
+
+<script>
+(() => {
+"use strict";
+
+/* ============================================================================
+   1. UTILITAIRES MATHÉMATIQUES & FORMATAGE
+   ============================================================================ */
+const MATH = {
+  gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) { const t = b; b = a % b; a = t; }
+    return a || 1;
+  },
+  simp(num, den) {
+    if (den === 0) return null;
+    if (num === 0) return { num: 0, den: 1 };
+    if (den < 0) { num = -num; den = -den; }
+    const g = MATH.gcd(num, den);
+    return { num: num / g, den: den / g };
+  },
+  isTerminating(den) {
+    let d = Math.abs(den);
+    while (d % 2 === 0) d /= 2;
+    while (d % 5 === 0) d /= 5;
+    return d === 1;
+  },
+  fr(n, maxDec = 3) {
+    const p = Math.pow(10, maxDec);
+    let r = Math.round(n * p) / p;
+    if (Object.is(r, -0) || Math.abs(r) < 1e-10) r = 0;
+    return r.toString().replace("-", "−").replace(".", ",");
+  },
+  fracHTML(num, den) {
+    const s = MATH.simp(num, den);
+    if (!s) return "indéfini";
+    if (s.den === 1) return s.num < 0 ? `−${Math.abs(s.num)}` : `${s.num}`;
+    const sign = s.num < 0 ? "−" : "";
+    return `${sign}<span class="frac"><span class="num">${Math.abs(s.num)}</span><span class="den">${s.den}</span></span>`;
+  },
+  fracPlain(num, den) {
+    const s = MATH.simp(num, den);
+    if (!s) return "?";
+    if (s.den === 1) return `${s.num}`;
+    return `${s.num}/${s.den}`;
+  },
+  affineHTML(a, b, fn = "f") {
+    let expr = "";
+    if (a === 1) expr += "<i>x</i>";
+    else if (a === -1) expr += "−<i>x</i>";
+    else expr += `${a < 0 ? "−" + Math.abs(a) : a}<i>x</i>`;
+    if (b > 0) expr += ` + ${b}`;
+    else if (b < 0) expr += ` − ${Math.abs(b)}`;
+    return `<span class="math"><i>${fn}</i>(<i>x</i>) = ${expr}</span>`;
+  },
+  affinePlain(a, b) {
+    let s = a === 1 ? "x" : (a === -1 ? "-x" : `${a}x`);
+    if (b > 0) s += ` + ${b}`;
+    else if (b < 0) s += ` - ${Math.abs(b)}`;
+    return s;
+  },
+  parseInput(raw) {
+    if (raw == null) return null;
+    let s = String(raw).trim().replace(/\s+/g, "").replace(/−/g, "-").replace(/,/g, ".");
+    if (!s) return null;
+    if (s.includes("/")) {
+      const parts = s.split("/");
+      if (parts.length !== 2) return null;
+      const n = Number(parts[0]), d = Number(parts[1]);
+      if (!Number.isFinite(n) || !Number.isFinite(d) || d === 0 || !Number.isInteger(n) || !Number.isInteger(d)) return null;
+      const sim = MATH.simp(n, d);
+      return { val: sim.num / sim.den, isFrac: true, num: sim.num, den: sim.den };
+    }
+    const v = Number(s);
+    if (!Number.isFinite(v)) return null;
+    return { val: v, isFrac: false };
+  },
+  signTableHTML({ label = "f(x)", roots = [], signs = [] }) {
+    // roots: array of HTML strings; signs: length = roots.length + 1, values "+" or "-"
+    const totalCols = 1 + signs.length + roots.length;
+    let xCells = `<th class="col-label"><span class="math"><i>x</i></span></th>`;
+    let sCells = `<th class="col-label"><span class="math">${label}</span></th>`;
+
+    for (let i = 0; i < signs.length; i++) {
+      if (i === 0 && roots.length === 0) {
+        xCells += `<td class="inf-l"><span class="math">−∞</span></td>`;
+      } else if (i === 0) {
+        xCells += `<td class="inf-l"><span class="math">−∞</span></td>`;
+      } else if (i === signs.length - 1) {
+        xCells += `<td class="inf-r"><span class="math">+∞</span></td>`;
+      } else {
+        xCells += `<td></td>`;
+      }
+
+      const cls = signs[i] === "+" ? "sign-plus" : "sign-minus";
+      sCells += `<td class="${cls}">${signs[i] === "-" ? "−" : "+"}</td>`;
+
+      if (i < roots.length) {
+        xCells += `<td class="z-col"><span class="math">${roots[i]}</span></td>`;
+        sCells += `<td class="z-col"><span class="z-pill">0</span></td>`;
+      }
+    }
+    if (roots.length === 0) {
+      xCells = `<th class="col-label"><span class="math"><i>x</i></span></th><td class="inf-l"><span class="math">−∞</span></td><td class="inf-r"><span class="math">+∞</span></td>`;
+      sCells = `<th class="col-label"><span class="math">${label}</span></th><td colspan="2" class="${signs[0] === "+" ? "sign-plus" : "sign-minus"}">${signs[0] === "-" ? "−" : "+"}</td>`;
+    }
+    return `<div class="table-scroll"><table class="sign-table" aria-label="Tableau de signes">
+      <tr class="x-row">${xCells}</tr>
+      <tr class="sign-row">${sCells}</tr>
+    </table></div>`;
+  }
+};
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ============================================================================
+   2. DONNÉES DU COURS (100% FIDÈLES AUX 7 PHOTOGRAPHIES)
+   ============================================================================ */
+const NOTIONS = [
+  {
+    id: 1,
+    shortTitle: "Vocabulaire & Ensemble D",
+    title: "1. Vocabulaire, notations et ensemble de définition",
+    subtitle: "Définition d'une fonction, notation x ↦ f(x), ensemble D et modélisation",
+    intro: "En mathématiques comme dans la vie courante (vitesse selon le temps, coût selon la quantité…), une fonction sert à relier deux grandeurs de façon précise et sans ambiguïté.",
+    courseBlocks: [
+      {
+        type: "def",
+        badge: "Cours",
+        title: "Définition — Fonction et ensemble de définition",
+        html: `
+          <p>Soit <span class="math">𝒟</span> un ensemble de nombres réels.</p>
+          <p>Définir une fonction <span class="math"><i>f</i></span> sur <span class="math">𝒟</span> revient à associer à chaque réel <span class="math"><i>x</i></span> de <span class="math">𝒟</span> <strong>un réel et un seul</strong>, appelé <strong>image</strong> de <span class="math"><i>x</i></span> par <span class="math"><i>f</i></span>, notée <span class="math"><i>f</i>(<i>x</i>)</span>.</p>
+          <p><span class="math">𝒟</span> est l'<strong>ensemble de définition</strong> de la fonction : c'est l'ensemble des nombres pour lesquels il existe une image par la fonction.</p>
+        `
+      },
+      {
+        type: "def",
+        badge: "Cours",
+        title: "Notation « machine » mathématique",
+        html: `
+          <p><span class="math"><i>f</i></span> est appelée une <strong>fonction</strong>. C'est une « machine » (ou processus) mathématique qui, à un nombre donné, fait correspondre <strong>un autre nombre</strong>.</p>
+          <p>On note <span class="math"><i>f</i> : <i>x</i> ↦ <i>f</i>(<i>x</i>)</span>. Le nombre <span class="math"><i>f</i>(<i>x</i>)</span> se lit « <i>f</i> de <i>x</i> ».</p>
+          <div class="machine-diagram" aria-label="Schéma : nombre de départ x vers nombre associé f(x)">
+            <div class="machine-oval"><small>Nombre de départ</small><b><i>x</i></b></div>
+            <div class="machine-arrow"><i>f</i><br>↦</div>
+            <div class="machine-oval"><small>Nombre associé</small><b><i>f</i>(<i>x</i>)</b></div>
+          </div>
+        `
+      },
+      {
+        type: "note",
+        badge: "Cours",
+        title: "Remarques importantes du professeur",
+        html: `
+          <ul>
+            <li><span class="math">𝒟</span> est souvent un intervalle ou une réunion d'intervalles.</li>
+            <li>Une fonction peut être définie par une <strong>expression algébrique</strong>, qui permet de calculer directement des images.</li>
+            <li>S'il n'est pas donné, l'ensemble de définition peut être obtenu par analyse de son expression (en cherchant par exemple des valeurs que <span class="math"><i>x</i></span> ne peut pas prendre, comme une division par zéro) ou par analyse du contexte.</li>
+            <li><strong>Modéliser</strong> une situation par une fonction, c'est mettre en lien deux grandeurs en choisissant une variable (notée en général <span class="math"><i>x</i></span>, <span class="math"><i>t</i></span> ou <span class="math"><i>n</i></span>) dans un ensemble de définition, puis en associant une valeur <span class="math"><i>f</i>(<i>x</i>)</span> à chacune de ses valeurs (par une formule, un tableau ou une courbe).</li>
+          </ul>
+        `
+      }
+    ],
+    labId: "lab-machine",
+    formulas: [
+      { expr: `<span class="math"><i>f</i> : <i>x</i> ↦ <i>f</i>(<i>x</i>)</span>`, desc: "<i>f</i> est le nom de la fonction ; <i>x</i> est la variable (nombre de départ) ; <i>f</i>(<i>x</i>) est le nombre associé (l'image)." },
+      { expr: `<span class="math"><i>x</i> ∈ 𝒟</span>`, desc: "Signifie que <i>x</i> appartient à l'ensemble de définition 𝒟 (il a bien une image par <i>f</i>)." }
+    ],
+    examples: [
+      {
+        title: "Exemple 1 (cahier) — Fonction linéaire f(x) = 2,5x",
+        steps: [
+          "Ensemble de définition : on peut multiplier n'importe quel réel par 2,5, donc <span class='math'>𝒟 = ℝ</span>.",
+          "Pour <span class='math'><i>x</i> = −2</span> : <span class='math'><i>f</i>(−2) = 2,5 × (−2) = −5</span>.",
+          "Pour <span class='math'><i>x</i> = 0</span> : <span class='math'><i>f</i>(0) = 2,5 × 0 = 0</span>.",
+          "Pour <span class='math'><i>x</i> = 5</span> : <span class='math'><i>f</i>(5) = 2,5 × 5 = 12,5</span>."
+        ]
+      },
+      {
+        title: "Exemple 2 (complément d'application) — Valeur interdite",
+        isComplement: true,
+        steps: [
+          "Soit la fonction <span class='math'><i>k</i>(<i>x</i>) = <span class='frac'><span class='num'>1</span><span class='den'><i>x</i> − 2</span></span></span>.",
+          "Un dénominateur ne peut jamais être nul : <span class='math'><i>x</i> − 2 = 0 ⟺ <i>x</i> = 2</span>.",
+          "Donc <span class='math'>2</span> n'a pas d'image : <span class='math'>𝒟 = ℝ \\ {2} = ]−∞ ; 2[ ∪ ]2 ; +∞[</span>."
+        ]
+      }
+    ],
+    takeaways: [
+      "Une fonction associe à chaque réel de 𝒟 <strong>une unique</strong> image.",
+      "Un nombre en dehors de 𝒟 (valeur interdite) n'a pas d'image par la fonction.",
+      "On peut définir une fonction par une formule algébrique, un tableau de valeurs ou une courbe."
+    ],
+    mistakes: [
+      { wrong: "Croire que f(x) signifie « f multiplié par x ».", fix: "Non ! Les parenthèses notent l'action de la fonction f sur x. f(x) est un nombre unique : « f de x »." },
+      { wrong: "Oublier les valeurs interdites (division par 0) lors de la recherche de 𝒟.", fix: "Toujours vérifier si un dénominateur peut s'annuler." }
+    ],
+    checkpoint: {
+      question: `Soit la fonction <span class="math"><i>f</i></span> définie par <span class="math"><i>f</i>(<i>x</i>) = <span class="frac"><span class="num">5</span><span class="den"><i>x</i> + 3</span></span></span>. Quelle valeur <span class="math"><i>x</i></span> ne peut-il pas prendre ?`,
+      choices: ["−3", "3", "0", "5"],
+      correctIdx: 0,
+      explain: "Le dénominateur est x + 3. Il s'annule quand x + 3 = 0, soit x = −3. On ne peut pas diviser par 0, donc −3 n'appartient pas à 𝒟."
+    }
+  },
+  {
+    id: 2,
+    shortTitle: "Image & Antécédent",
+    title: "2. Image et antécédent d'un nombre",
+    subtitle: "Distinguer image (unique) et antécédents (0, 1 ou plusieurs), calculer et résoudre f(x) = k",
+    intro: "C'est l'une des notions les plus testées en Seconde : savoir lire et traduire une égalité f(x) = y dans les deux sens, sans jamais inverser image et antécédent.",
+    courseBlocks: [
+      {
+        type: "def",
+        badge: "Cours",
+        title: "Vocabulaire : Image et Antécédent",
+        html: `
+          <p>On considère une fonction <span class="math"><i>f</i> : <i>x</i> ↦ <i>f</i>(<i>x</i>)</span>.</p>
+          <ul>
+            <li>On dit que le nombre <span class="math"><i>f</i>(<i>x</i>)</span> est <strong>l'image</strong> du nombre <span class="math"><i>x</i></span> par la fonction <span class="math"><i>f</i></span>.</li>
+            <li>Et que le nombre <span class="math"><i>x</i></span> est <strong>un antécédent</strong> du nombre <span class="math"><i>f</i>(<i>x</i>)</span> par la fonction <span class="math"><i>f</i></span>.</li>
+          </ul>
+        `
+      },
+      {
+        type: "comp",
+        badge: "Complément pédagogique",
+        title: "Pourquoi dit-on « l'image » mais « un antécédent » ?",
+        html: `
+          <p>Par définition d'une fonction, un nombre de départ <span class="math"><i>x</i> ∈ 𝒟</span> possède <strong>au plus une seule image</strong> (on dit <em>l'</em>image). En revanche, un même nombre d'arrivée peut être atteint par zéro, un ou plusieurs nombres de départ (d'où « <em>un</em> antécédent »).</p>
+        `
+      }
+    ],
+    labId: "lab-image-ant",
+    formulas: [
+      { expr: `<span class="math"><i>f</i>(<i>a</i>) = <i>b</i></span>`, desc: "<i>b</i> est <b>l'image</b> de <i>a</i> par <i>f</i>. <i>a</i> est <b>un antécédent</b> de <i>b</i> par <i>f</i>." },
+      { expr: `Chercher les antécédents de <span class="math"><i>k</i></span> ⟺ Résoudre <span class="math"><i>f</i>(<i>x</i>) = <i>k</i></span>`, desc: "Calculer une image revient à remplacer <i>x</i>. Chercher un antécédent revient à résoudre une équation d'inconnue <i>x</i>." }
+    ],
+    examples: [
+      {
+        title: "Exemple 1 (cahier — Exo 4 p.177) — Antécédent de 0 pour f(x) = −7x − 2",
+        steps: [
+          "Déterminer un antécédent de <span class='math'>0</span> revient à résoudre l'équation <span class='math'><i>f</i>(<i>x</i>) = 0</span>.",
+          "Donc : <span class='math'>−7<i>x</i> − 2 = 0</span>",
+          "On isole <span class='math'>−7<i>x</i></span> : <span class='math'>−7<i>x</i> = 2</span>",
+          "On divise par <span class='math'>−7</span> : <span class='math'><span class='frac'><span class='num'>−7<i>x</i></span><span class='den'>−7</span></span> = <span class='frac'><span class='num'>2</span><span class='den'>−7</span></span></span>, soit <span class='math'><i>x</i> = −<span class='frac'><span class='num'>2</span><span class='den'>7</span></span></span>.",
+          "<strong>Conclusion :</strong> un antécédent de <span class='math'>0</span> par <span class='math'><i>f</i></span> est <span class='math'>−<span class='frac'><span class='num'>2</span><span class='den'>7</span></span></span>."
+        ]
+      },
+      {
+        title: "Exemple 2 (cahier — Exo 4b) — Antécédent de 0 pour f(x) = 2,5x",
+        steps: [
+          "On résout <span class='math'><i>f</i>(<i>x</i>) = 0</span>, soit <span class='math'>2,5<i>x</i> = 0</span> (attention à bien conserver le <span class='math'><i>x</i></span> dans l'équation !).",
+          "Comme <span class='math'>2,5 ≠ 0</span>, on obtient <span class='math'><i>x</i> = 0</span>."
+        ]
+      }
+    ],
+    takeaways: [
+      "Dans <span class='math'><i>f</i>(<strong>départ</strong>) = <strong>arrivée</strong></span> : le nombre entre parenthèses est l'<strong>antécédent</strong>, le résultat est l'<strong>image</strong>.",
+      "Pour trouver une image, on <strong>calcule</strong>. Pour trouver un antécédent de <i>k</i>, on <strong>résout l'équation f(x) = k</strong>."
+    ],
+    mistakes: [
+      { wrong: "Pour trouver l'antécédent de 0 par f(x) = −7x − 2, calculer f(0) = −2.", fix: "f(0) donne l'IMAGE de 0, pas son antécédent ! Pour l'antécédent, il faut résoudre −7x − 2 = 0." },
+      { wrong: "Oublier la variable x en écrivant « 2,5 = 0 » au lieu de « 2,5x = 0 ».", fix: "Toujours conserver l'inconnue x jusqu'à l'étape finale x = 0." }
+    ],
+    checkpoint: {
+      question: `Si <span class="math"><i>f</i>(−3) = 14</span>, laquelle de ces phrases est exacte ?`,
+      choices: [
+        "L'image de −3 par f est 14",
+        "L'image de 14 par f est −3",
+        "Un antécédent de −3 par f est 14",
+        "f a pour valeur 14 en x = 14"
+      ],
+      correctIdx: 0,
+      explain: "Dans f(−3) = 14, le nombre de départ est −3 (antécédent de 14) et le nombre associé est 14 (image de −3)."
+    }
+  },
+  {
+    id: 3,
+    shortTitle: "Courbe représentative",
+    title: "3. Courbe représentative d'une fonction",
+    subtitle: "Coordonnées (x ; f(x)), critère d'appartenance à Cf et tracé point par point",
+    intro: "La courbe représentative permet de visualiser d'un seul coup d'œil le comportement d'une fonction : ses valeurs, ses zéros, ses symétries et son signe.",
+    courseBlocks: [
+      {
+        type: "def",
+        badge: "Cours",
+        title: "Définition — Courbe représentative",
+        html: `
+          <p>Le plan étant muni d'un repère <span class="math">(<i>O</i> ; <i>I</i> ; <i>J</i>)</span>, on appelle <strong>courbe représentative</strong> d'une fonction <span class="math"><i>f</i></span> l'ensemble des points du plan de coordonnées <span class="math">(<i>x</i> ; <i>f</i>(<i>x</i>))</span>.</p>
+        `
+      },
+      {
+        type: "prop",
+        badge: "Cours",
+        title: "Propriété — Appartenance d'un point à la courbe",
+        html: `
+          <p>Soit <span class="math"><i>f</i></span> une fonction définie sur son ensemble de définition <span class="math">𝒟</span> et soit <span class="math">𝒞<sub><i>f</i></sub></span> sa représentation graphique dans un repère du plan.</p>
+          <div class="formula-block">
+            <span class="math"><i>M</i>(<i>x<sub>M</sub></i> ; <i>y<sub>M</sub></i>) ∈ 𝒞<sub><i>f</i></sub> &nbsp;⟺&nbsp;</span>
+            <span class="sys">
+              <span class="sys-brace">{</span>
+              <span class="sys-lines math">
+                <span><i>x<sub>M</sub></i> ∈ 𝒟</span>
+                <span><i>y<sub>M</sub></i> = <i>f</i>(<i>x<sub>M</sub></i>)</span>
+              </span>
+            </span>
+          </div>
+          <p style="font-size:.84rem;color:var(--ink-soft);"><em>Note de rigueur : sur la feuille distribuée en cours, une coquille indiquait « M ∈ 𝒟 » ; il s'agit bien de l'abscisse <span class="math"><i>x<sub>M</sub></i> ∈ 𝒟</span>.</em></p>
+        `
+      }
+    ],
+    labId: "lab-curve",
+    formulas: [
+      { expr: `<span class="math"><i>M</i>(<i>x<sub>M</sub></i> ; <i>y<sub>M</sub></i>) ∈ 𝒞<sub><i>f</i></sub> ⟺ <i>x<sub>M</sub></i> ∈ 𝒟 et <i>y<sub>M</sub></i> = <i>f</i>(<i>x<sub>M</sub></i>)</span>`, desc: "L'abscisse (<i>x<sub>M</sub></i>) doit être dans 𝒟 et l'ordonnée (<i>y<sub>M</sub></i>) doit être exactement égale à l'image <i>f</i>(<i>x<sub>M</sub></i>)." }
+    ],
+    examples: [
+      {
+        title: "Exemple 1 (cours) — Tester des points pour g(x) = x² + x sur ℝ",
+        steps: [
+          "Soit <span class='math'>𝒞<sub><i>g</i></sub></span> la courbe représentative de <span class='math'><i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup> + <i>x</i></span>.",
+          "Pour <span class='math'><i>A</i>(−2 ; 2)</span> : on calcule <span class='math'><i>g</i>(−2) = (−2)<sup>2</sup> + (−2) = 4 − 2 = 2</span>. Comme <span class='math'><i>y<sub>A</sub></i> = 2 = <i>g</i>(−2)</span>, le point <span class='math'><i>A</i></span> <strong>appartient</strong> à <span class='math'>𝒞<sub><i>g</i></sub></span>.",
+          "Pour <span class='math'><i>B</i>(0 ; 1)</span> : on calcule <span class='math'><i>g</i>(0) = 0<sup>2</sup> + 0 = 0 ≠ 1</span>. Comme <span class='math'><i>y<sub>B</sub></i> ≠ <i>g</i>(0)</span>, le point <span class='math'><i>B</i></span> <strong>n'appartient pas</strong> à <span class='math'>𝒞<sub><i>g</i></sub></span>."
+        ]
+      },
+      {
+        title: "Exemple 2 (cours) — Tracer f(x) = 16 / (x² + 4) avec un tableau de valeurs",
+        steps: [
+          "Pour tracer sa représentation graphique, on calcule l'image de quelques valeurs puis on place les points correspondants dans le repère. On relie ensuite ces points par une courbe.",
+          "Exemples de calculs : <span class='math'><i>f</i>(−2) = <span class='frac'><span class='num'>16</span><span class='den'>(−2)<sup>2</sup>+4</span></span> = <span class='frac'><span class='num'>16</span><span class='den'>8</span></span> = 2</span> ; <span class='math'><i>f</i>(0) = <span class='frac'><span class='num'>16</span><span class='den'>0<sup>2</sup>+4</span></span> = <span class='frac'><span class='num'>16</span><span class='den'>4</span></span> = 4</span>.",
+          "<em>Vigilance : sur le polycopié, la case sous x = 0 du tableau imprimait « 1 » par erreur, mais la courbe tracée au-dessus passe bien par (0 ; 4).</em>"
+        ]
+      }
+    ],
+    takeaways: [
+      "Sur un graphique, <strong>l'axe des abscisses (horizontal)</strong> porte <span class='math'><i>x</i></span> (les antécédents) et <strong>l'axe des ordonnées (vertical)</strong> porte <span class='math'><i>f</i>(<i>x</i>)</span> (les images).",
+      "Pour vérifier si un point <span class='math'><i>M</i>(<i>x<sub>M</sub></i> ; <i>y<sub>M</sub></i>)</span> est sur <span class='math'>𝒞<sub><i>f</i></sub></span>, on calcule séparément <span class='math'><i>f</i>(<i>x<sub>M</sub></i>)</span> et on compare au nombre <span class='math'><i>y<sub>M</sub></i></span>."
+    ],
+    mistakes: [
+      { wrong: "Inverser abscisse et ordonnée lors du test d'appartenance (calculer f(yM) au lieu de f(xM)).", fix: "La première coordonnée est toujours xM : on calcule toujours f(xM) et on regarde si c'est égal à yM." },
+      { wrong: "Écrire −2² = −4 au lieu de (−2)² = +4 lors du calcul de g(−2).", fix: "Toujours encadrer un nombre négatif par des parenthèses avant de l'élever au carré." }
+    ],
+    checkpoint: {
+      question: `Soit <span class="math"><i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 3</span> définie sur <span class="math">ℝ</span>. Le point <span class="math"><i>P</i>(−2 ; 1)</span> appartient-il à <span class="math">𝒞<sub><i>g</i></sub></span> ?`,
+      choices: [
+        "Oui, car g(−2) = (−2)² − 3 = 4 − 3 = 1",
+        "Non, car g(−2) = −2² − 3 = −7 ≠ 1",
+        "Non, car (−2 ; 1) a une abscisse négative",
+        "Oui, car g(1) = −2"
+      ],
+      correctIdx: 0,
+      explain: "−2 ∈ ℝ et g(−2) = (−2)² − 3 = 4 − 3 = 1 = yP. Les parenthèses autour de −2 sont indispensables !"
+    }
+  },
+  {
+    id: 4,
+    shortTitle: "Parité (paire / impaire)",
+    title: "4. Parité : fonction paire et fonction impaire",
+    subtitle: "Définitions algébriques f(−x) = f(x) ou f(−x) = −f(x) et symétries de la courbe",
+    intro: "La parité permet de détecter si une courbe possède une symétrie parfaite (par rapport à l'axe vertical ou à l'origine) grâce à un simple calcul algébrique.",
+    courseBlocks: [
+      {
+        type: "def",
+        badge: "Cours",
+        title: "1. Définition — Fonction paire",
+        html: `
+          <p>Une fonction <span class="math"><i>f</i></span>, d'ensemble de définition <span class="math">𝒟</span>, est dite <strong>paire</strong> si pour tout réel <span class="math"><i>x</i></span> de <span class="math">𝒟</span> on a <span class="math">−<i>x</i> ∈ 𝒟</span> et <span class="math"><i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>)</span>.</p>
+        `
+      },
+      {
+        type: "prop",
+        badge: "Cours",
+        title: "Propriété graphique — Fonction paire",
+        html: `
+          <p>Dans un repère orthogonal, la courbe représentative d'une fonction paire est <strong>symétrique par rapport à l'axe des ordonnées</strong>.</p>
+        `
+      },
+      {
+        type: "def",
+        badge: "Cours",
+        title: "2. Définition — Fonction impaire",
+        html: `
+          <p>Une fonction <span class="math"><i>f</i></span>, d'ensemble de définition <span class="math">𝒟</span>, est dite <strong>impaire</strong> si pour tout réel <span class="math"><i>x</i></span> de <span class="math">𝒟</span> on a <span class="math">−<i>x</i> ∈ 𝒟</span> et <span class="math"><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>)</span>.</p>
+          <p style="font-size:.84rem;color:var(--ink-soft);"><em>Note de rigueur : sur le polycopié, une faute de frappe imprimait « paire » à la place de « impaire » dans cet encadré, et dans le cahier la fin de la formule était notée f(−x) = −f(−x). La relation exacte est bien <span class="math"><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>)</span>.</em></p>
+        `
+      },
+      {
+        type: "prop",
+        badge: "Cours",
+        title: "Propriété graphique — Fonction impaire",
+        html: `
+          <p>Dans un repère orthogonal, la courbe représentative d'une fonction impaire est <strong>symétrique par rapport à l'origine du repère</strong>.</p>
+        `
+      }
+    ],
+    labId: "lab-parity",
+    formulas: [
+      { expr: `<span class="math"><i>f</i> paire ⟺ ∀<i>x</i> ∈ 𝒟, −<i>x</i> ∈ 𝒟 et <i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>)</span>`, desc: "Images égales pour <i>x</i> et −<i>x</i> → Symétrie axiale (axe des ordonnées)." },
+      { expr: `<span class="math"><i>f</i> impaire ⟺ ∀<i>x</i> ∈ 𝒟, −<i>x</i> ∈ 𝒟 et <i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>)</span>`, desc: "Images opposées pour <i>x</i> et −<i>x</i> → Symétrie centrale (origine <i>O</i>)." }
+    ],
+    examples: [
+      {
+        title: "Exemple 1 (cours & cahier) — Fonctions paires : h(x) = x² + 3 et f(x) = x²",
+        steps: [
+          "Pour <span class='math'><i>h</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 3</span> définie sur <span class='math'>ℝ</span> (domaine symétrique autour de 0) : pour tout réel <span class='math'><i>a</i></span>,",
+          "<span class='math'><i>h</i>(−<i>a</i>) = (−<i>a</i>)<sup>2</sup> + 3 = <i>a</i><sup>2</sup> + 3 = <i>h</i>(<i>a</i>)</span>. Donc <span class='math'><i>h</i></span> est une fonction <strong>paire</strong>.",
+          "De même pour la fonction carrée <span class='math'><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup></span> : <span class='math'><i>f</i>(−<i>x</i>) = (−<i>x</i>)<sup>2</sup> = (−<i>x</i>) × (−<i>x</i>) = <i>x</i><sup>2</sup> = <i>f</i>(<i>x</i>)</span>."
+        ]
+      },
+      {
+        title: "Exemple 2 (cours & cahier) — Fonctions impaires : g(x) = x³ et g(x) = x³(1 + x²)",
+        steps: [
+          "Pour <span class='math'><i>g</i>(<i>x</i>) = <i>x</i><sup>3</sup></span> sur <span class='math'>ℝ</span> : pour tout réel <span class='math'><i>a</i></span>, <span class='math'><i>g</i>(−<i>a</i>) = (−<i>a</i>)<sup>3</sup> = −<i>a</i><sup>3</sup> = −<i>g</i>(<i>a</i>)</span>. Donc <span class='math'><i>g</i></span> est <strong>impaire</strong>.",
+          "Pour <span class='math'><i>g</i>(<i>x</i>) = <i>x</i><sup>3</sup>(1 + <i>x</i><sup>2</sup>)</span> sur <span class='math'>ℝ</span> : <span class='math'><i>g</i>(−<i>x</i>) = (−<i>x</i>)<sup>3</sup>(1 + (−<i>x</i>)<sup>2</sup>) = −<i>x</i><sup>3</sup>(1 + <i>x</i><sup>2</sup>) = −<i>g</i>(<i>x</i>)</span>. Comme <span class='math'><i>g</i>(−<i>x</i>) = −<i>g</i>(<i>x</i>)</span>, la fonction <span class='math'><i>g</i></span> est <strong>impaire</strong>."
+        ]
+      },
+      {
+        title: "Exemple 3 (cahier) — Une fonction ni paire ni impaire : h(x) = x + 2",
+        steps: [
+          "On calcule <span class='math'><i>h</i>(−<i>x</i>) = −<i>x</i> + 2</span>.",
+          "Ce n'est égal ni à <span class='math'><i>h</i>(<i>x</i>) = <i>x</i> + 2</span> (ex : <span class='math'><i>h</i>(1) = 3</span> et <span class='math'><i>h</i>(−1) = 1</span>), ni à <span class='math'>−<i>h</i>(<i>x</i>) = −<i>x</i> − 2</span> (car <span class='math'>1 ≠ −3</span>).",
+          "<strong>Conclusion :</strong> une fonction n'est pas forcément paire ou impaire ; <span class='math'><i>h</i></span> n'est <strong>ni paire, ni impaire</strong>."
+        ]
+      }
+    ],
+    takeaways: [
+      "Vérifier d'abord que l'ensemble de définition <span class='math'>𝒟</span> est symétrique par rapport à <span class='math'>0</span> (<span class='math'>−<i>x</i> ∈ 𝒟</span>).",
+      "Calculer <span class='math'><i>f</i>(−<i>x</i>)</span> en mettant impérativement des parenthèses autour de <span class='math'>(−<i>x</i>)</span>.",
+      "Comparer le résultat à <span class='math'><i>f</i>(<i>x</i>)</span> et à <span class='math'>−<i>f</i>(<i>x</i>)</span>."
+    ],
+    mistakes: [
+      { wrong: "Dans le cahier : écrire f(−x) = −x² au lieu de f(−x) = (−x)².", fix: "−x² vaut −(x²), alors que (−x)² = (−x)×(−x) = +x². Sans parenthèses, le calcul est faux !" },
+      { wrong: "Croire que toute fonction est soit paire, soit impaire.", fix: "La majorité des fonctions (comme h(x) = x + 2) ne sont ni paires ni impaires. Un contre-exemple numérique suffit pour prouver qu'elle n'est ni l'un ni l'autre." },
+      { wrong: "Se contenter de tester x = 1 pour prouver qu'une fonction est paire.", fix: "Un exemple ne prouve rien pour tous les réels ! Il faut le démontrer pour tout x ∈ 𝒟 (littéralement avec x ou a)." }
+    ],
+    checkpoint: {
+      question: `Soit <span class="math"><i>f</i></span> définie sur <span class="math">ℝ</span> par <span class="math"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 5</span>. Quelle est sa parité ?`,
+      choices: [
+        "Paire, car f(−x) = (−x)² − 5 = x² − 5 = f(x)",
+        "Impaire, car il y a un signe « − » devant 5",
+        "Ni paire ni impaire",
+        "Paire et impaire à la fois"
+      ],
+      correctIdx: 0,
+      explain: "Pour tout x ∈ ℝ, −x ∈ ℝ et f(−x) = (−x)² − 5 = x² − 5 = f(x). La constante −5 reste inchangée quand on remplace x par −x."
+    }
+  },
+  {
+    id: 5,
+    shortTitle: "Tableau de signes",
+    title: "5. Signe d'une fonction et tableau de signes",
+    subtitle: "Lire quand f(x) est positive, nulle ou négative à partir d'une courbe et dresser le tableau",
+    intro: "Connaître le signe d'une fonction consiste à savoir pour quelles valeurs de x on a f(x) > 0, f(x) = 0 ou f(x) < 0. C'est l'outil indispensable pour résoudre des inéquations.",
+    courseBlocks: [
+      {
+        type: "def",
+        badge: "Cours — Exemple fondateur",
+        title: "De la courbe au tableau de signes : f(x) = x² + 3x",
+        html: `
+          <p>Soit la fonction <span class="math"><i>f</i></span> définie par <span class="math"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 3<i>x</i></span>.</p>
+          <ul>
+            <li>On constate que la fonction <span class="math"><i>f</i></span> <strong>s'annule en −3 et en 0</strong>.</li>
+            <li>Elle est <strong>positive</strong> avant −3 et après 0.</li>
+            <li>Elle est <strong>négative</strong> entre −3 et 0.</li>
+          </ul>
+          <p>On peut ainsi dresser le <strong>tableau de signes</strong> de la fonction <span class="math"><i>f</i></span> :</p>
+          ${MATH.signTableHTML({ label: "<i>f</i>(<i>x</i>)", roots: ["−3", "0"], signs: ["+", "-", "+"] })}
+        `
+      },
+      {
+        type: "comp",
+        badge: "Complément pédagogique",
+        title: "Lien avec la lecture graphique d'équations et d'inéquations",
+        html: `
+          <ul>
+            <li><span class="math"><i>f</i>(<i>x</i>) = 0</span> correspond aux points où la courbe <strong>coupe l'axe des abscisses</strong>.</li>
+            <li><span class="math"><i>f</i>(<i>x</i>) &gt; 0</span> (<span class="sign-plus">+</span>) correspond aux parties de la courbe situées <strong>au-dessus</strong> de l'axe des abscisses.</li>
+            <li><span class="math"><i>f</i>(<i>x</i>) &lt; 0</span> (<span class="sign-minus">−</span>) correspond aux parties de la courbe situées <strong>en dessous</strong> de l'axe des abscisses.</li>
+          </ul>
+        `
+      }
+    ],
+    labId: "lab-sign-curve",
+    formulas: [
+      { expr: `<span class="math"><i>f</i>(<i>x</i>) &gt; 0 ⟺ 𝒞<sub><i>f</i></sub></span> est au-dessus de l'axe des abscisses`, desc: "On lit les intervalles correspondants sur l'axe des abscisses (les valeurs de <i>x</i>)." },
+      { expr: `<span class="math"><i>f</i>(<i>x</i>) &lt; 0 ⟺ 𝒞<sub><i>f</i></sub></span> est en dessous de l'axe des abscisses`, desc: "Pour les inéquations larges (≥ 0 ou ≤ 0), on inclut les valeurs où <i>f</i>(<i>x</i>) = 0." }
+    ],
+    examples: [
+      {
+        title: "Exemple (cours) — Lire le tableau de signes de f(x) = x² + 3x",
+        steps: [
+          "La première ligne indique les valeurs de <span class='math'><i>x</i></span> dans l'ordre croissant : <span class='math'>−∞</span>, <span class='math'>−3</span>, <span class='math'>0</span>, <span class='math'>+∞</span>.",
+          "Sous <span class='math'>−3</span> et <span class='math'>0</span>, on écrit <span class='math'>0</span> sur la ligne de <span class='math'><i>f</i>(<i>x</i>)</span> car <span class='math'><i>f</i>(−3) = 0</span> et <span class='math'><i>f</i>(0) = 0</span>.",
+          "Donc <span class='math'><i>f</i>(<i>x</i>) &lt; 0</span> sur l'intervalle <span class='math'>]−3 ; 0[</span>, et <span class='math'><i>f</i>(<i>x</i>) ≥ 0</span> sur <span class='math'>]−∞ ; −3] ∪ [0 ; +∞[</span>."
+        ]
+      }
+    ],
+    takeaways: [
+      "On lit un signe (<strong>+</strong> ou <strong>−</strong>) selon la position par rapport à <strong>l'axe des abscisses</strong> (<i>y</i> = 0), pas selon que la courbe monte ou descend !",
+      "Les valeurs inscrites dans la ligne <span class='math'><i>x</i></span> doivent toujours être rangées par ordre croissant."
+    ],
+    mistakes: [
+      { wrong: "Confondre « fonction positive » avec « fonction croissante » (qui monte).", fix: "Entre −3 et −1,5, la courbe de f(x)=x²+3x descend mais sous l'axe, et entre −1,5 et 0 elle monte tout en restant NÉGATIVE (sous l'axe des abscisses) !" },
+      { wrong: "Donner les ordonnées y dans l'intervalle solution d'une inéquation f(x) < 0.", fix: "Les solutions d'une équation ou inéquation sont toujours des valeurs de x (abscisses)." }
+    ],
+    checkpoint: {
+      question: `D'après le tableau de signes du cours pour <span class="math"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 3<i>x</i></span>, quel est le signe de <span class="math"><i>f</i>(−2)</span> ?`,
+      choices: [
+        "Négatif (f(−2) < 0), car −2 est compris entre −3 et 0",
+        "Positif (f(−2) > 0)",
+        "Nul (f(−2) = 0)",
+        "Impossible à savoir sans calcul"
+      ],
+      correctIdx: 0,
+      explain: "Dans le tableau de signes, entre −3 et 0 le signe indiqué est « − ». Comme −3 < −2 < 0, on a f(−2) < 0 (en effet (−2)² + 3(−2) = 4 − 6 = −2 < 0)."
+    }
+  },
+  {
+    id: 6,
+    shortTitle: "Cas de la fonction affine",
+    title: "6. Cas particulier : signe d'une fonction affine",
+    subtitle: "f(x) = ax + b (a ≠ 0), valeur d'annulation −b/a, cas a < 0 et a > 0",
+    intro: "Les fonctions affines sont des droites : lorsqu'elles ne sont pas horizontales (a ≠ 0), elles coupent l'axe des abscisses en un point unique et changent de signe une seule fois.",
+    courseBlocks: [
+      {
+        type: "prop",
+        badge: "Cours — V. Cas particulier",
+        title: "Propriété — Signe de ax + b (avec a ≠ 0)",
+        html: `
+          <p>Soit <span class="math"><i>a</i></span> et <span class="math"><i>b</i></span> deux nombres réels avec <span class="math"><i>a</i> ≠ 0</span>.</p>
+          <p>La fonction affine <span class="math"><i>f</i></span> définie sur <span class="math">ℝ</span> par <span class="math"><i>f</i>(<i>x</i>) = <i>ax</i> + <i>b</i></span> <strong>s'annule et change de signe une fois</strong> dans son ensemble de définition en <span class="math"><i>x</i> = −<span class="frac"><span class="num"><i>b</i></span><span class="den"><i>a</i></span></span></span>.</p>
+        `
+      },
+      {
+        type: "def",
+        badge: "Cours — Les deux cas",
+        title: "Tableaux de signes selon le signe de a",
+        html: `
+          <div class="rev-grid">
+            <div class="box" style="margin:0;">
+              <div class="box-head"><span class="box-title">Cas 1 : <span class="math"><i>a</i> &lt; 0</span></span><span class="badge red">Droite décroissante</span></div>
+              <p style="font-size:.86rem;">D'abord au-dessus de l'axe (<span class="sign-plus">+</span>), puis en dessous (<span class="sign-minus">−</span>).</p>
+              ${MATH.signTableHTML({ label: "<i>ax</i> + <i>b</i>", roots: [`−<span class="frac"><span class="num"><i>b</i></span><span class="den"><i>a</i></span></span>`], signs: ["+", "-"] })}
+            </div>
+            <div class="box" style="margin:0;">
+              <div class="box-head"><span class="box-title">Cas 2 : <span class="math"><i>a</i> &gt; 0</span></span><span class="badge green">Droite croissante</span></div>
+              <p style="font-size:.86rem;">D'abord en dessous de l'axe (<span class="sign-minus">−</span>), puis au-dessus (<span class="sign-plus">+</span>).</p>
+              ${MATH.signTableHTML({ label: "<i>ax</i> + <i>b</i>", roots: [`−<span class="frac"><span class="num"><i>b</i></span><span class="den"><i>a</i></span></span>`], signs: ["-", "+"] })}
+            </div>
+          </div>
+        `
+      }
+    ],
+    labId: "lab-affine",
+    formulas: [
+      { expr: `<span class="math"><i>ax</i> + <i>b</i> = 0 ⟺ <i>x</i> = −<span class="frac"><span class="num"><i>b</i></span><span class="den"><i>a</i></span></span></span>`, desc: "Valeur où la fonction affine s'annule (avec <i>a</i> ≠ 0)." },
+      { expr: "Mémo signe : à droite du 0, c'est toujours le <strong>signe de <i>a</i></strong> !", desc: "Si <i>a</i> &gt; 0 : « − | 0 | + ». Si <i>a</i> &lt; 0 : « + | 0 | − »." }
+    ],
+    examples: [
+      {
+        title: "Exemple (cours) — Tableau de signes de g(x) = −3x + 4 sur ℝ",
+        steps: [
+          "Dresser le tableau de signes de la fonction <span class='math'><i>g</i></span> définie sur <span class='math'>ℝ</span> par <span class='math'><i>g</i>(<i>x</i>) = −3<i>x</i> + 4</span>.",
+          "<span class='math'><i>g</i>(<i>x</i>) = <i>ax</i> + <i>b</i></span> avec <span class='math'><i>a</i> = −3</span> ; <span class='math'><i>a</i></span> est <strong>négatif</strong>.",
+          "On recherche la valeur qui annule <span class='math'><i>g</i>(<i>x</i>)</span> : <span class='math'>−3<i>x</i> + 4 = 0</span>",
+          "Soit <span class='math'><i>x</i> = <span class='frac'><span class='num'>−4</span><span class='den'>−3</span></span> = <span class='frac'><span class='num'>4</span><span class='den'>3</span></span></span>.",
+          "Comme <span class='math'><i>a</i> &lt; 0</span>, le signe est <span class='sign-plus'>+</span> avant <span class='math'><span class='frac'><span class='num'>4</span><span class='den'>3</span></span></span> et <span class='sign-minus'>−</span> après :",
+          MATH.signTableHTML({ label: "−3<i>x</i> + 4", roots: [`<span class="frac"><span class="num">4</span><span class="den">3</span></span>`], signs: ["+", "-"] })
+        ]
+      }
+    ],
+    takeaways: [
+      "Toujours identifier d'abord la valeur de <span class='math'><i>a</i></span> (le coefficient devant <span class='math'><i>x</i></span>) et son signe !",
+      "Calculer la racine en résolvant <span class='math'><i>ax</i> + <i>b</i> = 0</span> (plus sûr que d'apprendre une formule par cœur avec risques de signes).",
+      "Si <span class='math'><i>a</i> &gt; 0</span> : <span class='sign-minus'>−</span> puis <span class='sign-plus'>+</span>. Si <span class='math'><i>a</i> &lt; 0</span> : <span class='sign-plus'>+</span> puis <span class='sign-minus'>−</span>."
+    ],
+    mistakes: [
+      { wrong: "Dans g(x) = 4 − 3x, croire que a = 4 parce que 4 est écrit en premier.", fix: "a est toujours le nombre qui multiplie x ! Ici c'est −3 (négatif), et b = 4." },
+      { wrong: "Oublier que (−4) / (−3) = +4/3 (moins divisé par moins donne plus).", fix: "Vérifier en remplaçant dans la formule : −3 × (4/3) + 4 = −4 + 4 = 0 !" }
+    ],
+    checkpoint: {
+      question: `Pour quelle valeur s'annule <span class="math"><i>f</i>(<i>x</i>) = 5<i>x</i> − 10</span> et quel est son tableau de signes ?`,
+      choices: [
+        "En x = 2, avec signes − puis + (car a = 5 > 0)",
+        "En x = 2, avec signes + puis −",
+        "En x = −2, avec signes − puis +",
+        "En x = −2, avec signes + puis −"
+      ],
+      correctIdx: 0,
+      explain: "5x − 10 = 0 ⟺ 5x = 10 ⟺ x = 2. Comme a = 5 > 0, la droite monte : elle est négative (−) avant 2, puis positive (+) après 2."
+    }
+  }
+];
+
+const TIPS = [
+  "Dans f(départ) = arrivée : le nombre entre parenthèses est un ANTÉCÉDENT, le résultat est l'IMAGE.",
+  "Pour calculer l'image d'un nombre négatif (comme −2 dans x²), mets TOUJOURS des parenthèses : (−2)² = +4.",
+  "Pour tester si un point M(xM ; yM) appartient à Cf, calcule f(xM) et compare au yM donné.",
+  "Fonction paire ⟺ f(−x) = f(x) (symétrie / axe des ordonnées). Fonction impaire ⟺ f(−x) = −f(x) (symétrie / origine O).",
+  "Le tableau de signes indique si la courbe est AU-DESSUS (+) ou EN DESSOUS (−) de l'axe des abscisses, pas si elle monte ou descend !",
+  "Dans f(x) = ax + b, attention au signe de a quand il est écrit dans le désordre : dans 4 − 3x, a vaut −3 < 0 !"
+];
+
+/* ============================================================================
+   3. TRACEUR SVG NATIF (HAUTE PERFORMANCE)
+   ============================================================================ */
+function buildSVGGrid({ w = 360, h = 230, pad = 26, xMin, xMax, yMin, yMax, clipId }) {
+  const pw = w - 2 * pad, ph = h - 2 * pad;
+  const sx = x => pad + ((x - xMin) / (xMax - xMin)) * pw;
+  const sy = y => pad + ((yMax - y) / (yMax - yMin)) * ph;
+
+  let grid = "";
+  const xStep = (xMax - xMin) > 10 ? 2 : 1;
+  const yStep = (yMax - yMin) > 12 ? 2 : 1;
+
+  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+    const px = sx(x).toFixed(1);
+    const isMain = x === 0;
+    grid += `<line x1="${px}" y1="${pad}" x2="${px}" y2="${h - pad}" stroke="${isMain ? 'var(--ink-soft)' : 'var(--grid-line)'}" stroke-width="${isMain ? 1.5 : 1}"/>`;
+    if (x !== 0 && x % xStep === 0 && sy(0) >= pad && sy(0) <= h - pad) {
+      grid += `<text x="${px}" y="${Math.min(h - pad + 14, sy(0) + 14).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--ink-muted)">${x}</text>`;
+    }
+  }
+  for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+    const py = sy(y).toFixed(1);
+    const isMain = y === 0;
+    grid += `<line x1="${pad}" y1="${py}" x2="${w - pad}" y2="${py}" stroke="${isMain ? 'var(--ink-soft)' : 'var(--grid-line)'}" stroke-width="${isMain ? 1.5 : 1}"/>`;
+    if (y !== 0 && y % yStep === 0 && sx(0) >= pad && sx(0) <= w - pad) {
+      grid += `<text x="${Math.max(pad - 6, sx(0) - 6).toFixed(1)}" y="${(Number(py) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--ink-muted)">${y}</text>`;
+    }
+  }
+
+  // Axis arrowheads & labels
+  const ox = Math.min(w - pad, Math.max(pad, sx(0)));
+  const oy = Math.min(h - pad, Math.max(pad, sy(0)));
+  const arrows = `
+    <polygon points="${w - pad + 5},${oy} ${w - pad - 3},${oy - 3.5} ${w - pad - 3},${oy + 3.5}" fill="var(--ink-soft)"/>
+    <polygon points="${ox},${pad - 5} ${ox - 3.5},${pad + 3} ${ox + 3.5},${pad + 3}" fill="var(--ink-soft)"/>
+    <text x="${w - pad + 8}" y="${oy + 4}" font-size="11" font-style="italic" font-family="serif" fill="var(--ink-soft)">x</text>
+    <text x="${ox + 7}" y="${pad + 3}" font-size="11" font-style="italic" font-family="serif" fill="var(--ink-soft)">y</text>
+    <text x="${ox - 6}" y="${oy + 12}" font-size="10" text-anchor="end" fill="var(--ink-muted)">0</text>
+  `;
+
+  return {
+    sx, sy, w, h, pad, pw, ph,
+    baseMarkup: `
+      <defs><clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${pw}" height="${ph}" rx="3"/></clipPath></defs>
+      ${grid}
+      ${arrows}
+    `
+  };
+}
+
+function samplePath(fn, xMin, xMax, sx, sy, steps = 110) {
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const x = xMin + (i / steps) * (xMax - xMin);
+    const y = fn(x);
+    if (!Number.isFinite(y)) continue;
+    const px = sx(x).toFixed(2), py = sy(y).toFixed(2);
+    d += (d === "" ? "M" : "L") + px + "," + py;
+  }
+  return d;
+}
+
+/* ============================================================================
+   4. LABORATOIRES INTERACTIFS PAR NOTION
+   ============================================================================ */
+function mountLab(labId, container) {
+  if (!container) return;
+
+  /* ---- LAB 1 : MACHINE FONCTION ---- */
+  if (labId === "lab-machine") {
+    const fns = [
+      { id: "lin", name: "f(x) = 2,5x", dom: "ℝ", fn: x => 2.5 * x, check: () => true, calc: (x, y) => `2,5 × (${MATH.fr(x)}) = ${MATH.fr(y)}` },
+      { id: "sq", name: "h(x) = x² + 3", dom: "ℝ", fn: x => x * x + 3, check: () => true, calc: (x, y) => `(${MATH.fr(x)})² + 3 = ${MATH.fr(y)}` },
+      { id: "inv", name: "k(x) = 1 / (x − 2)", dom: "ℝ \\ {2}", fn: x => 1 / (x - 2), check: x => Math.abs(x - 2) > 1e-6, calc: (x, y) => `1 ÷ (${MATH.fr(x)} − 2) = ${MATH.fr(y, 2)}` }
+    ];
+    let cur = fns[0];
+    let curX = 2;
+
+    container.innerHTML = `
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">🎛️ Laboratoire : La « machine » fonction</span>
+          <span class="badge">Manipulation interactive</span>
+        </div>
+        <div class="chip-row" id="mFnBtns" style="margin-bottom:8px;">
+          ${fns.map((f, i) => `<button type="button" class="chip ${i === 0 ? 'active' : ''}" data-mfn="${f.id}">${f.name}</button>`).join("")}
+        </div>
+        <div class="slider-row">
+          <label for="mXRange">Nombre <i>x</i> :</label>
+          <input type="range" id="mXRange" min="-4" max="5" step="0.5" value="2">
+          <span class="slider-val" id="mXVal">2</span>
+        </div>
+        <div class="machine-diagram" id="mDiagram"></div>
+        <div class="readout" id="mReadout"></div>
+      </div>
+    `;
+
+    const range = container.querySelector("#mXRange");
+    const valBadge = container.querySelector("#mXVal");
+    const diag = container.querySelector("#mDiagram");
+    const readout = container.querySelector("#mReadout");
+
+    function update() {
+      valBadge.textContent = MATH.fr(curX);
+      const ok = cur.check(curX);
+      if (ok) {
+        const y = cur.fn(curX);
+        diag.innerHTML = `
+          <div class="machine-oval"><small>Entrée (x)</small><b>${MATH.fr(curX)}</b></div>
+          <div class="machine-arrow"><small style="display:block;font-size:.7rem;">${cur.name}</small>↦</div>
+          <div class="machine-oval" style="border-color:var(--green);background:var(--green-soft);"><small>Sortie (image)</small><b>${MATH.fr(y, 2)}</b></div>
+        `;
+        readout.innerHTML = `<strong>Ensemble de définition :</strong> <span class="math">𝒟 = ${cur.dom}</span> · Calcul : <span class="math">${cur.calc(curX, y)}</span>`;
+      } else {
+        diag.innerHTML = `
+          <div class="machine-oval"><small>Entrée (x)</small><b>${MATH.fr(curX)}</b></div>
+          <div class="machine-arrow" style="color:var(--red);">⛔</div>
+          <div class="machine-oval" style="border-color:var(--red);background:var(--red-soft);"><small>Erreur</small><b style="color:var(--red);">Valeur interdite !</b></div>
+        `;
+        readout.innerHTML = `<strong style="color:var(--red);">Impossible !</strong> Pour <span class="math"><i>x</i> = 2</span>, le dénominateur vaut <span class="math">2 − 2 = 0</span>. Donc <span class="math">2 ∉ 𝒟</span> (<span class="math">𝒟 = ${cur.dom}</span>).`;
+      }
+    }
+
+    container.querySelector("#mFnBtns").addEventListener("click", e => {
+      const btn = e.target.closest("[data-mfn]");
+      if (!btn) return;
+      cur = fns.find(f => f.id === btn.dataset.mfn) || fns[0];
+      container.querySelectorAll("#mFnBtns .chip").forEach(b => b.classList.toggle("active", b === btn));
+      update();
+    });
+    range.addEventListener("input", () => { curX = parseFloat(range.value); update(); });
+    update();
+  }
+
+  /* ---- LAB 2 : IMAGE & ANTÉCÉDENT ---- */
+  if (labId === "lab-image-ant") {
+    const g = buildSVGGrid({ w: 360, h: 225, pad: 26, xMin: -3, xMax: 3, yMin: -2, yMax: 6, clipId: "clip-imant" });
+    const f = x => x * x - 1;
+    const curveD = samplePath(f, -3, 3, g.sx, g.sy, 100);
+
+    container.innerHTML = `
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">🎯 Atelier 1 (Exemple du cours) : Compléter f( … ) = 14</span>
+          <span class="badge">Polycopié</span>
+        </div>
+        <p style="font-size:.9rem;">Tape un nombre dans les parenthèses pour lire automatiquement les deux formulations du cours :</p>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="math" style="font-size:1.15rem;"><i>f</i>(</span>
+          <input type="text" id="blank14Input" class="root-mini-input" value="3" aria-label="Nombre dans f( ) = 14" style="width:66px;">
+          <span class="math" style="font-size:1.15rem;">) = 14</span>
+        </div>
+        <div class="readout" id="blank14Out"></div>
+      </div>
+
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">🔍 Atelier 2 : Pourquoi peut-il y avoir 0, 1 ou 2 antécédents ?</span>
+          <span class="badge">f(x) = x² − 1</span>
+        </div>
+        <div class="lab-layout">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Courbe de f(x) = x² - 1 et droite horizontale y = k">
+              ${g.baseMarkup}
+              <g clip-path="url(#clip-imant)">
+                <path d="${curveD}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+                <line id="iaHLine" x1="${g.pad}" x2="${g.w - g.pad}" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5,4"/>
+                <g id="iaIntersections"></g>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="iaKRange">Valeur <i>k</i> :</label>
+              <input type="range" id="iaKRange" min="-1.5" max="4.5" step="0.5" value="3">
+              <span class="slider-val" id="iaKVal">3</span>
+            </div>
+            <div class="readout" id="iaReadout"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const blankIn = container.querySelector("#blank14Input");
+    const blankOut = container.querySelector("#blank14Out");
+    function updateBlank() {
+      const val = (blankIn.value || "…").trim();
+      blankOut.innerHTML = `
+        • L'<strong>image</strong> de <span class="math"><b>${val}</b></span> par la fonction <span class="math"><i>f</i></span> est <strong>14</strong>.<br>
+        • Un <strong>antécédent</strong> de <strong>14</strong> par <span class="math"><i>f</i></span> est <span class="math"><b>${val}</b></span>.
+      `;
+    }
+    blankIn.addEventListener("input", updateBlank);
+    updateBlank();
+
+    const kRange = container.querySelector("#iaKRange");
+    const kVal = container.querySelector("#iaKVal");
+    const hLine = container.querySelector("#iaHLine");
+    const interG = container.querySelector("#iaIntersections");
+    const iaReadout = container.querySelector("#iaReadout");
+
+    function updateK() {
+      const k = parseFloat(kRange.value);
+      kVal.textContent = MATH.fr(k);
+      const py = g.sy(k).toFixed(1);
+      hLine.setAttribute("y1", py);
+      hLine.setAttribute("y2", py);
+
+      if (k < -1) {
+        interG.innerHTML = "";
+        iaReadout.innerHTML = `<strong style="color:var(--red);">0 antécédent :</strong> la droite horizontale <span class="math"><i>y</i> = ${MATH.fr(k)}</span> ne coupe pas la courbe.`;
+      } else if (Math.abs(k + 1) < 1e-6) {
+        const cx = g.sx(0).toFixed(1), cy = g.sy(-1).toFixed(1);
+        interG.innerHTML = `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--green)" stroke="#fff" stroke-width="1.5"/>`;
+        iaReadout.innerHTML = `<strong style="color:var(--green);">1 seul antécédent :</strong> <span class="math"><i>x</i> = 0</span> car <span class="math"><i>f</i>(0) = −1</span>.`;
+      } else {
+        const r = Math.sqrt(k + 1);
+        const cx1 = g.sx(-r).toFixed(1), cx2 = g.sx(r).toFixed(1), cy = g.sy(k).toFixed(1);
+        interG.innerHTML = `
+          <line x1="${cx1}" y1="${cy}" x2="${cx1}" y2="${g.sy(0).toFixed(1)}" stroke="var(--green)" stroke-dasharray="3,3"/>
+          <line x1="${cx2}" y1="${cy}" x2="${cx2}" y2="${g.sy(0).toFixed(1)}" stroke="var(--green)" stroke-dasharray="3,3"/>
+          <circle cx="${cx1}" cy="${cy}" r="5" fill="var(--green)" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="${cx2}" cy="${cy}" r="5" fill="var(--green)" stroke="#fff" stroke-width="1.5"/>
+        `;
+        iaReadout.innerHTML = `<strong style="color:var(--green);">2 antécédents :</strong> <span class="math">−${MATH.fr(r, 2)}</span> et <span class="math">+${MATH.fr(r, 2)}</span> ont tous les deux pour image <span class="math">${MATH.fr(k)}</span>.`;
+      }
+    }
+    kRange.addEventListener("input", updateK);
+    updateK();
+  }
+
+  /* ---- LAB 3 : COURBE REPRÉSENTATIVE ---- */
+  if (labId === "lab-curve") {
+    const g1 = buildSVGGrid({ w: 360, h: 225, pad: 26, xMin: -3.5, xMax: 2.5, yMin: -1.5, yMax: 4.5, clipId: "clip-cg" });
+    const fn1 = x => x * x + x;
+    const d1 = samplePath(fn1, -3.5, 2.5, g1.sx, g1.sy, 100);
+
+    const g2 = buildSVGGrid({ w: 360, h: 205, pad: 26, xMin: -6.5, xMax: 6.5, yMin: -1, yMax: 5, clipId: "clip-bell" });
+    const fn2 = x => 16 / (x * x + 4);
+    const d2 = samplePath(fn2, -6.5, 6.5, g2.sx, g2.sy, 110);
+    const pts2 = [-6, -4, -2, -1, 0, 1, 2, 4, 6];
+
+    container.innerHTML = `
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">📍 Atelier 1 : Tester si M(x ; y) ∈ Cg pour g(x) = x² + x</span>
+          <span class="badge">Exemple 1 du cours</span>
+        </div>
+        <div class="chip-row" style="margin-bottom:8px;">
+          <button type="button" class="chip active" data-pt="-2,2">Point du cours A(−2 ; 2)</button>
+          <button type="button" class="chip" data-pt="0,1">Point du cours B(0 ; 1)</button>
+          <button type="button" class="chip" data-pt="1,2">Point C(1 ; 2)</button>
+        </div>
+        <div class="lab-layout">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 ${g1.w} ${g1.h}" role="img" aria-label="Courbe de g(x) = x² + x">
+              ${g1.baseMarkup}
+              <g clip-path="url(#clip-cg)">
+                <path d="${d1}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+                <line id="cProjX" stroke="var(--ink-muted)" stroke-dasharray="3,3"/>
+                <line id="cProjY" stroke="var(--ink-muted)" stroke-dasharray="3,3"/>
+                <circle id="cImgPt" r="4.5" fill="var(--blue)" opacity=".5"/>
+                <circle id="cTestPt" r="6" stroke="#fff" stroke-width="2"/>
+                <text id="cPtLabel" font-size="11" font-weight="700"></text>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="cxRange">Abscisse x<sub>M</sub> :</label>
+              <input type="range" id="cxRange" min="-3" max="2" step="0.5" value="-2">
+              <span class="slider-val" id="cxVal">−2</span>
+            </div>
+            <div class="slider-row">
+              <label for="cyRange">Ordonnée y<sub>M</sub> :</label>
+              <input type="range" id="cyRange" min="-1" max="4" step="0.5" value="2">
+              <span class="slider-val" id="cyVal">2</span>
+            </div>
+            <div class="readout" id="cReadout"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">📊 Atelier 2 : Tableau de valeurs → Courbe de f(x) = 16 / (x² + 4)</span>
+          <span class="badge">Exemple 2 du cours</span>
+        </div>
+        <p style="font-size:.86rem;color:var(--ink-soft);">Clique sur une colonne du tableau pour situer le point correspondant sur la courbe.</p>
+        <div class="table-scroll">
+          <table class="val-table" id="bellTable">
+            <tr><th><span class="math"><i>x</i></span></th>${pts2.map(x => `<th class="clickable-col ${x === 0 ? 'active-col' : ''}" data-bx="${x}">${MATH.fr(x)}</th>`).join("")}</tr>
+            <tr><th><span class="math"><i>f</i>(<i>x</i>)</span></th>${pts2.map(x => `<td class="clickable-col ${x === 0 ? 'active-col' : ''}" data-bx="${x}">${MATH.fr(fn2(x), 2)}</td>`).join("")}</tr>
+          </table>
+        </div>
+        <div class="svg-wrap" style="margin-top:8px;">
+          <svg viewBox="0 0 ${g2.w} ${g2.h}" role="img" aria-label="Courbe en cloche de f(x) = 16 / (x² + 4)">
+            ${g2.baseMarkup}
+            <g clip-path="url(#clip-bell)">
+              <path d="${d2}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+              ${pts2.map(x => `<circle cx="${g2.sx(x).toFixed(1)}" cy="${g2.sy(fn2(x)).toFixed(1)}" r="3.2" fill="var(--ink-soft)"/>`).join("")}
+              <line id="bDashX" stroke="var(--green)" stroke-dasharray="3,3"/>
+              <line id="bDashY" stroke="var(--green)" stroke-dasharray="3,3"/>
+              <circle id="bActivePt" cx="${g2.sx(0).toFixed(1)}" cy="${g2.sy(4).toFixed(1)}" r="6" fill="var(--green)" stroke="#fff" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="readout" id="bReadout">Point sélectionné : <span class="math">(0 ; 4)</span> · Calcul : <span class="math"><i>f</i>(0) = 16 ÷ (0² + 4) = 16 ÷ 4 = <b>4</b></span>.</div>
+      </div>
+    `;
+
+    const cxR = container.querySelector("#cxRange"), cyR = container.querySelector("#cyRange");
+    const cxV = container.querySelector("#cxVal"), cyV = container.querySelector("#cyVal");
+    const testPt = container.querySelector("#cTestPt"), imgPt = container.querySelector("#cImgPt");
+    const projX = container.querySelector("#cProjX"), projY = container.querySelector("#cProjY");
+    const ptLbl = container.querySelector("#cPtLabel"), cReadout = container.querySelector("#cReadout");
+
+    function updatePt() {
+      const xm = parseFloat(cxR.value), ym = parseFloat(cyR.value);
+      cxV.textContent = MATH.fr(xm);
+      cyV.textContent = MATH.fr(ym);
+      const gx = fn1(xm);
+      const onCurve = Math.abs(ym - gx) < 1e-6;
+      const px = g1.sx(xm).toFixed(1), py = g1.sy(ym).toFixed(1);
+      const pyImg = g1.sy(gx).toFixed(1);
+
+      testPt.setAttribute("cx", px); testPt.setAttribute("cy", py);
+      testPt.setAttribute("fill", onCurve ? "var(--green)" : "var(--red)");
+      imgPt.setAttribute("cx", px); imgPt.setAttribute("cy", pyImg);
+      projX.setAttribute("x1", px); projX.setAttribute("y1", g1.sy(0)); projX.setAttribute("x2", px); projX.setAttribute("y2", py);
+      projY.setAttribute("x1", g1.sx(0)); projY.setAttribute("y1", py); projY.setAttribute("x2", px); projY.setAttribute("y2", py);
+      ptLbl.setAttribute("x", Number(px) + 9); ptLbl.setAttribute("y", Number(py) - 6);
+      ptLbl.setAttribute("fill", onCurve ? "var(--green)" : "var(--red)");
+      ptLbl.textContent = `M(${MATH.fr(xm)};${MATH.fr(ym)})`;
+
+      cReadout.innerHTML = `
+        Calcul : <span class="math"><i>g</i>(${MATH.fr(xm)}) = (${MATH.fr(xm)})² + (${MATH.fr(xm)}) = <b>${MATH.fr(gx)}</b></span><br>
+        ${onCurve
+          ? `<strong style="color:var(--green);">✓ y<sub>M</sub> = ${MATH.fr(ym)} = g(${MATH.fr(xm)})</strong> → Le point <b>appartient</b> à 𝒞<sub>g</sub>.`
+          : `<strong style="color:var(--red);">✗ y<sub>M</sub> = ${MATH.fr(ym)} ≠ ${MATH.fr(gx)}</strong> → Le point <b>n'appartient pas</b> à 𝒞<sub>g</sub>.`}
+      `;
+    }
+
+    container.querySelectorAll("[data-pt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        container.querySelectorAll("[data-pt]").forEach(b => b.classList.toggle("active", b === btn));
+        const [x, y] = btn.dataset.pt.split(",").map(Number);
+        cxR.value = x; cyR.value = y; updatePt();
+      });
+    });
+    cxR.addEventListener("input", updatePt);
+    cyR.addEventListener("input", updatePt);
+    updatePt();
+
+    // Bell curve table interaction
+    const bTable = container.querySelector("#bellTable");
+    const bPt = container.querySelector("#bActivePt");
+    const bDX = container.querySelector("#bDashX"), bDY = container.querySelector("#bDashY");
+    const bReadout = container.querySelector("#bReadout");
+
+    function selectBell(x) {
+      bTable.querySelectorAll(".clickable-col").forEach(c => c.classList.toggle("active-col", Number(c.dataset.bx) === x));
+      const y = fn2(x);
+      const px = g2.sx(x).toFixed(1), py = g2.sy(y).toFixed(1);
+      bPt.setAttribute("cx", px); bPt.setAttribute("cy", py);
+      bDX.setAttribute("x1", px); bDX.setAttribute("y1", g2.sy(0)); bDX.setAttribute("x2", px); bDX.setAttribute("y2", py);
+      bDY.setAttribute("x1", g2.sx(0)); bDY.setAttribute("y1", py); bDY.setAttribute("x2", px); bDY.setAttribute("y2", py);
+      bReadout.innerHTML = `Point sélectionné : <span class="math">(${MATH.fr(x)} ; ${MATH.fr(y, 2)})</span> · Calcul : <span class="math"><i>f</i>(${MATH.fr(x)}) = 16 ÷ ((${MATH.fr(x)})² + 4) = 16 ÷ ${MATH.fr(x * x + 4)} = <b>${MATH.fr(y, 2)}</b></span>.`;
+    }
+    bTable.addEventListener("click", e => {
+      const cell = e.target.closest("[data-bx]");
+      if (cell) selectBell(Number(cell.dataset.bx));
+    });
+    selectBell(0);
+  }
+
+  /* ---- LAB 4 : PARITÉ ---- */
+  if (labId === "lab-parity") {
+    const fns = [
+      { id: "h_even", label: "h(x) = x² + 3", type: "paire", fn: x => x * x + 3, yMax: 8, yMin: -8 },
+      { id: "sq_even", label: "f(x) = x²", type: "paire", fn: x => x * x, yMax: 6, yMin: -6 },
+      { id: "cub_odd", label: "g(x) = x³", type: "impaire", fn: x => x * x * x, yMax: 8, yMin: -8 },
+      { id: "c5_odd", label: "g(x) = x³(1 + x²)", type: "impaire", fn: x => x * x * x * (1 + x * x), yMax: 8, yMin: -8 },
+      { id: "aff_none", label: "h(x) = x + 2", type: "ni l'une ni l'autre", fn: x => x + 2, yMax: 6, yMin: -6 }
+    ];
+    let cur = fns[0];
+    let curA = 1.5;
+
+    container.innerHTML = `
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">🪞 Laboratoire de symétrie : Fonctions du cours &amp; du cahier</span>
+          <span class="badge">Manipulation interactive</span>
+        </div>
+        <div class="chip-row" id="pFnBtns" style="margin-bottom:8px;">
+          ${fns.map((f, i) => `<button type="button" class="chip ${i === 0 ? 'active' : ''}" data-pfn="${f.id}">${f.label}</button>`).join("")}
+        </div>
+        <div class="lab-layout">
+          <div class="svg-wrap" id="pSvgWrap"></div>
+          <div>
+            <div class="slider-row">
+              <label for="pARange">Valeur <i>a</i> :</label>
+              <input type="range" id="pARange" min="0.5" max="2.2" step="0.1" value="1.5">
+              <span class="slider-val" id="pAVal">1,5</span>
+            </div>
+            <div class="readout" id="pReadout"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const svgWrap = container.querySelector("#pSvgWrap");
+    const aRange = container.querySelector("#pARange");
+    const aVal = container.querySelector("#pAVal");
+    const pReadout = container.querySelector("#pReadout");
+
+    function update() {
+      aVal.textContent = MATH.fr(curA);
+      const g = buildSVGGrid({ w: 360, h: 240, pad: 26, xMin: -3, xMax: 3, yMin: cur.yMin, yMax: cur.yMax, clipId: "clip-parity" });
+      const curveD = samplePath(cur.fn, -3, 3, g.sx, g.sy, 120);
+      const fa = cur.fn(curA), fma = cur.fn(-curA);
+      const p1x = g.sx(curA).toFixed(1), p1y = g.sy(fa).toFixed(1);
+      const p2x = g.sx(-curA).toFixed(1), p2y = g.sy(fma).toFixed(1);
+
+      let symGuide = "";
+      if (cur.type === "paire") {
+        symGuide = `<line x1="${p2x}" y1="${p2y}" x2="${p1x}" y2="${p1y}" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      } else if (cur.type === "impaire") {
+        symGuide = `<line x1="${p2x}" y1="${p2y}" x2="${p1x}" y2="${p1y}" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <circle cx="${g.sx(0).toFixed(1)}" cy="${g.sy(0).toFixed(1)}" r="4" fill="var(--purple)"/>`;
+      }
+
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Graphique de parité pour ${cur.label}">
+          ${g.baseMarkup}
+          <g clip-path="url(#clip-parity)">
+            <path d="${curveD}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+            ${symGuide}
+            <line x1="${p1x}" y1="${g.sy(0).toFixed(1)}" x2="${p1x}" y2="${p1y}" stroke="var(--ink-muted)" stroke-dasharray="2,3"/>
+            <line x1="${p2x}" y1="${g.sy(0).toFixed(1)}" x2="${p2x}" y2="${p2y}" stroke="var(--ink-muted)" stroke-dasharray="2,3"/>
+            <circle cx="${p1x}" cy="${p1y}" r="5.5" fill="var(--blue)" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="${p2x}" cy="${p2y}" r="5.5" fill="var(--amber)" stroke="#fff" stroke-width="1.8"/>
+          </g>
+        </svg>
+      `;
+
+      const tag = cur.type === "paire"
+        ? `<span class="badge green">Paire · Symétrie / axe des ordonnées</span>`
+        : (cur.type === "impaire"
+          ? `<span class="badge purple">Impaire · Symétrie / origine O(0;0)</span>`
+          : `<span class="badge red">Ni paire, ni impaire</span>`);
+
+      pReadout.innerHTML = `
+        ${tag}
+        <div style="margin-top:8px;" class="math">
+          • <i>f</i>(${MATH.fr(curA)}) = <b>${MATH.fr(fa, 2)}</b><br>
+          • <i>f</i>(−${MATH.fr(curA)}) = <b>${MATH.fr(fma, 2)}</b>
+        </div>
+        <div style="margin-top:6px;font-size:.86rem;">
+          ${cur.type === "paire"
+            ? "On observe que <strong>f(−a) = f(a)</strong> : les points sont symétriques par rapport à l'axe vertical."
+            : (cur.type === "impaire"
+              ? "On observe que <strong>f(−a) = −f(a)</strong> : les points sont symétriques par rapport au point O(0;0)."
+              : "<strong>f(−a) ≠ f(a)</strong> et <strong>f(−a) ≠ −f(a)</strong> : aucune des deux symétries n'est vérifiée.")}
+        </div>
+      `;
+    }
+
+    container.querySelector("#pFnBtns").addEventListener("click", e => {
+      const btn = e.target.closest("[data-pfn]");
+      if (!btn) return;
+      cur = fns.find(f => f.id === btn.dataset.pfn) || fns[0];
+      container.querySelectorAll("#pFnBtns .chip").forEach(b => b.classList.toggle("active", b === btn));
+      update();
+    });
+    aRange.addEventListener("input", () => { curA = parseFloat(aRange.value); update(); });
+    update();
+  }
+
+  /* ---- LAB 5 : TABLEAU DE SIGNES DE x² + 3x ---- */
+  if (labId === "lab-sign-curve") {
+    const g = buildSVGGrid({ w: 360, h: 225, pad: 26, xMin: -4, xMax: 2, yMin: -3, yMax: 4, clipId: "clip-sign" });
+    const f = x => x * x + 3 * x;
+    const dPos1 = samplePath(f, -4, -3, g.sx, g.sy, 35);
+    const dNeg = samplePath(f, -3, 0, g.sx, g.sy, 55);
+    const dPos2 = samplePath(f, 0, 2, g.sx, g.sy, 35);
+
+    container.innerHTML = `
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">📊 Explorateur Courbe ↔ Tableau de signes : f(x) = x² + 3x</span>
+          <span class="badge">Exemple du cours</span>
+        </div>
+        <div class="lab-layout">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Courbe de f(x) = x² + 3x colorée selon son signe">
+              ${g.baseMarkup}
+              <g clip-path="url(#clip-sign)">
+                <path d="${dPos1}" fill="none" stroke="var(--green)" stroke-width="3"/>
+                <path d="${dNeg}" fill="none" stroke="var(--red)" stroke-width="3"/>
+                <path d="${dPos2}" fill="none" stroke="var(--green)" stroke-width="3"/>
+                <circle cx="${g.sx(-3).toFixed(1)}" cy="${g.sy(0).toFixed(1)}" r="4.5" fill="var(--ink)"/>
+                <circle cx="${g.sx(0).toFixed(1)}" cy="${g.sy(0).toFixed(1)}" r="4.5" fill="var(--ink)"/>
+                <line id="scVLine" y1="${g.pad}" y2="${g.h - g.pad}" stroke="var(--ink-muted)" stroke-dasharray="3,3"/>
+                <circle id="scDot" r="6" stroke="#fff" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="scRange">Position <i>x</i> :</label>
+              <input type="range" id="scRange" min="-3.8" max="1.2" step="0.2" value="-1.5">
+              <span class="slider-val" id="scVal">−1,5</span>
+            </div>
+            <div class="readout" id="scReadout"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const scR = container.querySelector("#scRange"), scV = container.querySelector("#scVal");
+    const scDot = container.querySelector("#scDot"), scLine = container.querySelector("#scVLine");
+    const scOut = container.querySelector("#scReadout");
+
+    function update() {
+      const x = parseFloat(scR.value);
+      const y = f(x);
+      scV.textContent = MATH.fr(x);
+      const px = g.sx(x).toFixed(1), py = g.sy(y).toFixed(1);
+      scLine.setAttribute("x1", px); scLine.setAttribute("x2", px);
+      scDot.setAttribute("cx", px); scDot.setAttribute("cy", py);
+
+      if (Math.abs(y) < 1e-6) {
+        scDot.setAttribute("fill", "var(--ink)");
+        scOut.innerHTML = `<span class="math"><i>f</i>(${MATH.fr(x)}) = <b>0</b></span><br>La courbe coupe l'axe des abscisses : on inscrit <b>0</b> dans le tableau de signes.`;
+      } else if (y > 0) {
+        scDot.setAttribute("fill", "var(--green)");
+        scOut.innerHTML = `<span class="math"><i>f</i>(${MATH.fr(x)}) = <b style="color:var(--green);">+${MATH.fr(y, 2)} &gt; 0</b></span><br>La courbe est <strong>au-dessus</strong> de l'axe → signe <strong class="sign-plus">+</strong>.`;
+      } else {
+        scDot.setAttribute("fill", "var(--red)");
+        scOut.innerHTML = `<span class="math"><i>f</i>(${MATH.fr(x)}) = <b style="color:var(--red);">${MATH.fr(y, 2)} &lt; 0</b></span><br>La courbe est <strong>en dessous</strong> de l'axe → signe <strong class="sign-minus">−</strong>.`;
+      }
+    }
+    scR.addEventListener("input", update);
+    update();
+  }
+
+  /* ---- LAB 6 : FONCTION AFFINE ax + b ---- */
+  if (labId === "lab-affine") {
+    const A_VALS = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]; // a != 0 garanti !
+    const g = buildSVGGrid({ w: 360, h: 225, pad: 26, xMin: -5, xMax: 5, yMin: -6, yMax: 6, clipId: "clip-aff" });
+
+    container.innerHTML = `
+      <div class="lab-card">
+        <div class="box-head">
+          <span class="box-title">📐 Explorateur interactif : f(x) = ax + b (démarre sur −3x + 4 du cours)</span>
+          <span class="badge">Manipulation interactive</span>
+        </div>
+        <div class="lab-layout">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Droite représentative de f(x) = ax + b">
+              ${g.baseMarkup}
+              <g clip-path="url(#clip-aff)">
+                <polygon id="affNegZone" fill="var(--red-soft)" opacity="0.75"/>
+                <line id="affRootDash" y1="${g.pad}" y2="${g.h - g.pad}" stroke="var(--ink-soft)" stroke-dasharray="4,3"/>
+                <line id="affLine" stroke="var(--blue)" stroke-width="2.8"/>
+                <circle id="affRootPt" cy="${g.sy(0).toFixed(1)}" r="5" fill="var(--blue)" stroke="#fff" stroke-width="1.8"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="affARange">Coeff. <i>a</i> (≠ 0) :</label>
+              <input type="range" id="affARange" min="0" max="${A_VALS.length - 1}" step="1" value="2">
+              <span class="slider-val" id="affAVal">−3</span>
+            </div>
+            <div class="slider-row">
+              <label for="affBRange">Ordonnée <i>b</i> :</label>
+              <input type="range" id="affBRange" min="-6" max="6" step="1" value="4">
+              <span class="slider-val" id="affBVal">4</span>
+            </div>
+            <div class="readout" id="affReadout"></div>
+          </div>
+        </div>
+        <div id="affTableBox" style="margin-top:8px;"></div>
+      </div>
+    `;
+
+    const aR = container.querySelector("#affARange"), bR = container.querySelector("#affBRange");
+    const aV = container.querySelector("#affAVal"), bV = container.querySelector("#affBVal");
+    const line = container.querySelector("#affLine"), dash = container.querySelector("#affRootDash");
+    const pt = container.querySelector("#affRootPt"), negZone = container.querySelector("#affNegZone");
+    const out = container.querySelector("#affReadout"), tBox = container.querySelector("#affTableBox");
+
+    function update() {
+      const a = A_VALS[Number(aR.value)];
+      const b = Number(bR.value);
+      aV.textContent = MATH.fr(a);
+      bV.textContent = MATH.fr(b);
+
+      const x0 = -b / a;
+      const yL = a * (-5) + b, yR = a * 5 + b;
+      line.setAttribute("x1", g.sx(-5).toFixed(1)); line.setAttribute("y1", g.sy(yL).toFixed(1));
+      line.setAttribute("x2", g.sx(5).toFixed(1)); line.setAttribute("y2", g.sy(yR).toFixed(1));
+
+      const px0 = g.sx(x0).toFixed(1), oy = g.sy(0).toFixed(1);
+      dash.setAttribute("x1", px0); dash.setAttribute("x2", px0);
+      pt.setAttribute("cx", px0);
+
+      // Shade under x-axis where f(x) < 0 (matches handout visual!)
+      if (a < 0) {
+        negZone.setAttribute("points", `${px0},${oy} ${g.sx(5).toFixed(1)},${oy} ${g.sx(5).toFixed(1)},${g.sy(yR).toFixed(1)}`);
+      } else {
+        negZone.setAttribute("points", `${g.sx(-5).toFixed(1)},${oy} ${px0},${oy} ${g.sx(-5).toFixed(1)},${g.sy(yL).toFixed(1)}`);
+      }
+
+      const rootHTML = MATH.fracHTML(-b, a);
+      const signs = a < 0 ? ["+", "-"] : ["-", "+"];
+      out.innerHTML = `
+        <div>${MATH.affineHTML(a, b)} · <span class="badge ${a < 0 ? 'red' : 'green'}">${a < 0 ? 'a < 0 (décroissante)' : 'a > 0 (croissante)'}</span></div>
+        <div style="margin-top:6px;">Racine : <span class="math"><i>x</i> = −<span class="frac"><span class="num">${b < 0 ? `(${b})` : b}</span><span class="den">${a}</span></span> = <b>${rootHTML}</b></span></div>
+      `;
+      tBox.innerHTML = MATH.signTableHTML({ label: MATH.affineHTML(a, b, "g").replace(/<i>g<\/i>\(<i>x<\/i>\) = /, ""), roots: [rootHTML], signs });
+    }
+    aR.addEventListener("input", update);
+    bR.addEventListener("input", update);
+    update();
+  }
+}
+
+/* ============================================================================
+   5. GÉNÉRATEURS D'EXERCICES & DE QUIZ (100% VÉRIFIÉS MATHÉMATIQUEMENT)
+   ============================================================================ */
+function makeUniqueChoices(correctStr, candidates) {
+  const seen = new Set([correctStr]);
+  const list = [{ label: correctStr, correct: true }];
+  for (const c of candidates) {
+    if (!c || seen.has(c)) continue;
+    seen.add(c);
+    list.push({ label: c, correct: false });
+    if (list.length === 4) break;
+  }
+  let salt = 1;
+  while (list.length < 4 && salt < 15) {
+    const fallback = `${salt}`;
+    if (!seen.has(fallback)) { seen.add(fallback); list.push({ label: fallback, correct: false }); }
+    salt++;
+  }
+  return shuffle(list);
+}
+
+/* --- Exercices fixes fidèles au cahier & aux polycopiés --- */
+function getCourseExercises() {
+  return [
+    {
+      id: "c-exo3b",
+      notionId: 1,
+      diff: 1,
+      type: "numeric",
+      sourceTag: "Cahier — Exo 3 b)",
+      prompt: `Soit la fonction <span class="math"><i>f</i></span> définie sur <span class="math">ℝ</span> par <span class="math"><i>f</i>(<i>x</i>) = 2,5<i>x</i></span>. Calculer l'image de <span class="math">5</span> par <span class="math"><i>f</i></span>.`,
+      answerFrac: { num: 25, den: 2 },
+      answerDisplay: "12,5",
+      steps: [
+        "Calculer l'image de 5 revient à remplacer <i>x</i> par 5 dans l'expression de <i>f</i>(<i>x</i>).",
+        "<span class='math'><i>f</i>(5) = 2,5 × 5 = 12,5</span>."
+      ],
+      diagnose(parsed) {
+        if (Math.abs(parsed.val - 2) < 1e-6) return "Attention : tu as calculé 5 ÷ 2,5 = 2 (l'antécédent de 5) au lieu de 2,5 × 5 (l'image de 5).";
+        return null;
+      }
+    },
+    {
+      id: "c-exo4a",
+      notionId: 2,
+      diff: 2,
+      type: "numeric",
+      sourceTag: "Cahier — Exo 4 p.177 a)",
+      prompt: `Soit <span class="math"><i>f</i>(<i>x</i>) = −7<i>x</i> − 2</span>. Déterminer un antécédent de <span class="math">0</span> par <span class="math"><i>f</i></span> (donne la valeur exacte sous forme de fraction, ex : <code>-2/7</code>).`,
+      answerFrac: { num: -2, den: 7 },
+      answerDisplay: "−2/7",
+      steps: [
+        "Déterminer un antécédent de 0 revient à résoudre l'équation <span class='math'><i>f</i>(<i>x</i>) = 0</span>.",
+        "On résout : <span class='math'>−7<i>x</i> − 2 = 0 ⟺ −7<i>x</i> = 2</span>.",
+        "On divise par <span class='math'>−7</span> : <span class='math'><i>x</i> = −<span class='frac'><span class='num'>2</span><span class='den'>7</span></span></span>."
+      ],
+      diagnose(parsed) {
+        if (Math.abs(parsed.val + 2) < 1e-6) return "Tu as calculé f(0) = −2 (l'image de 0) au lieu de résoudre f(x) = 0 !";
+        if (Math.abs(parsed.val - 2 / 7) < 1e-4) return "Attention au signe ! Quand −7x = 2, on divise par −7 donc le résultat est négatif : −2/7.";
+        if (Math.abs(parsed.val + 7 / 2) < 1e-4) return "Tu as inversé numérateur et dénominateur : on divise 2 par −7, ce qui donne −2/7 (et non −7/2).";
+        return null;
+      }
+    },
+    {
+      id: "c-courbe-bell",
+      notionId: 3,
+      diff: 2,
+      type: "choice",
+      sourceTag: "Polycopié — Courbe de f(x) = 16/(x²+4)",
+      prompt: `Soit <span class="math"><i>f</i>(<i>x</i>) = <span class="frac"><span class="num">16</span><span class="den"><i>x</i><sup>2</sup> + 4</span></span></span> définie sur <span class="math">ℝ</span>. Le point <span class="math"><i>M</i>(−2 ; 2)</span> appartient-il à <span class="math">𝒞<sub><i>f</i></sub></span> ?`,
+      choices: [
+        { label: "Oui, car (−2)² + 4 = 8 et 16 ÷ 8 = 2 = yM", correct: true },
+        { label: "Non, car (−2)² vaut −4 et 16 ÷ (−4 + 4) est impossible", correct: false },
+        { label: "Non, car f(2) = 2 mais f(−2) = −2", correct: false },
+        { label: "Oui, car 16 ÷ 4 = 4", correct: false }
+      ],
+      steps: [
+        "L'abscisse vaut <span class='math'><i>x<sub>M</sub></i> = −2 ∈ ℝ</span>.",
+        "On calcule <span class='math'><i>f</i>(−2) = <span class='frac'><span class='num'>16</span><span class='den'>(−2)<sup>2</sup> + 4</span></span> = <span class='frac'><span class='num'>16</span><span class='den'>4 + 4</span></span> = <span class='frac'><span class='num'>16</span><span class='den'>8</span></span> = 2</span>.",
+        "Comme <span class='math'><i>f</i>(−2) = 2 = <i>y<sub>M</sub></i></span>, le point <span class='math'><i>M</i></span> appartient bien à <span class='math'>𝒞<sub><i>f</i></sub></span>."
+      ]
+    },
+    {
+      id: "c-parite-cahier",
+      notionId: 4,
+      diff: 3,
+      type: "choice",
+      sourceTag: "Cahier — Parité de g(x) = x³(1 + x²)",
+      prompt: `On considère la fonction <span class="math"><i>g</i></span> définie sur <span class="math">ℝ</span> par <span class="math"><i>g</i>(<i>x</i>) = <i>x</i><sup>3</sup>(1 + <i>x</i><sup>2</sup>)</span>. Que vaut <span class="math"><i>g</i>(−<i>x</i>)</span> et quelle est la parité de <span class="math"><i>g</i></span> ?`,
+      choices: [
+        { label: "g(−x) = −x³(1 + x²) = −g(x), donc g est impaire", correct: true },
+        { label: "g(−x) = −x³(1 − x²), donc g n'est ni paire ni impaire", correct: false },
+        { label: "g(−x) = x³(1 + x²) = g(x), donc g est paire", correct: false },
+        { label: "g(−x) = x³(1 − x²), donc g est impaire", correct: false }
+      ],
+      steps: [
+        "Pour tout réel <span class='math'><i>x</i> ∈ ℝ</span>, on a <span class='math'>−<i>x</i> ∈ ℝ</span>.",
+        "<span class='math'><i>g</i>(−<i>x</i>) = (−<i>x</i>)<sup>3</sup>(1 + (−<i>x</i>)<sup>2</sup>)</span>.",
+        "Or <span class='math'>(−<i>x</i>)<sup>3</sup> = −<i>x</i><sup>3</sup></span> et <span class='math'>(−<i>x</i>)<sup>2</sup> = +<i>x</i><sup>2</sup></span> (avec les parenthèses !).",
+        "Donc <span class='math'><i>g</i>(−<i>x</i>) = −<i>x</i><sup>3</sup>(1 + <i>x</i><sup>2</sup>) = −<i>g</i>(<i>x</i>)</span> : <span class='math'><i>g</i></span> est <strong>impaire</strong>."
+      ]
+    },
+    {
+      id: "c-sign-aff",
+      notionId: 6,
+      diff: 2,
+      type: "signtable",
+      sourceTag: "Polycopié — Cas particulier fonction affine",
+      prompt: `Dresse le tableau de signes de la fonction affine du cours <span class="math"><i>g</i>(<i>x</i>) = −3<i>x</i> + 4</span> sur <span class="math">ℝ</span> (entre la valeur qui annule et clique sur les cases pour choisir + ou −).`,
+      a: -3,
+      b: 4,
+      fnLabel: "−3<i>x</i> + 4",
+      rootFrac: { num: 4, den: 3 },
+      expectedSigns: ["+", "-"],
+      steps: [
+        "On identifie <span class='math'><i>a</i> = −3</span> et <span class='math'><i>b</i> = 4</span>.",
+        "On résout <span class='math'>−3<i>x</i> + 4 = 0 ⟺ −3<i>x</i> = −4 ⟺ <i>x</i> = <span class='frac'><span class='num'>−4</span><span class='den'>−3</span></span> = <span class='frac'><span class='num'>4</span><span class='den'>3</span></span></span>.",
+        "Comme <span class='math'><i>a</i> = −3 &lt; 0</span>, la fonction est d'abord positive (<span class='sign-plus'>+</span>) puis négative (<span class='sign-minus'>−</span>)."
+      ]
+    }
+  ];
+}
+
+/* --- Générateurs procéduraux par notion --- */
+const GEN = {
+  1(diff = 1) {
+    // Notion 1: Valeur interdite ou calcul d'image
+    if (diff >= 2 || Math.random() < 0.5) {
+      const r = pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
+      const num = pick([1, 2, 3, 4, 5, 7]);
+      const expr = r > 0 ? `<i>x</i> − ${r}` : `<i>x</i> + ${Math.abs(r)}`;
+      const ans = `${r}`;
+      return {
+        notionId: 1, diff, type: "choice",
+        prompt: `Soit la fonction <span class="math"><i>f</i>(<i>x</i>) = <span class="frac"><span class="num">${num}</span><span class="den">${expr}</span></span></span>. Quelle valeur de <span class="math"><i>x</i></span> est interdite (n'appartient pas à <span class="math">𝒟</span>) ?`,
+        choices: makeUniqueChoices(ans, [`${-r}`, "0", `${num}`]),
+        steps: [
+          `On cherche quand le dénominateur s'annule : <span class="math">${expr} = 0</span>.`,
+          `On obtient <span class="math"><i>x</i> = ${r}</span>. C'est la valeur interdite.`
+        ],
+        explain: `Le dénominateur ${expr.replace(/<\/?i>/g, "")} s'annule uniquement pour x = ${r}. La division par 0 étant impossible, ${r} n'a pas d'image.`
+      };
+    } else {
+      const a = pick([-3, -2, 2, 3, 4]), b = pick([-5, -3, -1, 1, 3, 5]), x = pick([-3, -2, -1, 2, 3]);
+      const y = a * x * x + b;
+      return {
+        notionId: 1, diff, type: "numeric",
+        prompt: `Soit <span class="math"><i>f</i>(<i>x</i>) = ${a}<i>x</i><sup>2</sup> ${b > 0 ? "+ " + b : "− " + Math.abs(b)}</span> définie sur <span class="math">ℝ</span>. Calculer <span class="math"><i>f</i>(${x})</span>.`,
+        answerFrac: { num: y, den: 1 },
+        answerDisplay: `${y}`,
+        choices: makeUniqueChoices(`${y}`, [`${-a * x * x + b}`, `${a * x + b}`, `${y + 2}`]),
+        steps: [
+          `On remplace <span class="math"><i>x</i></span> par <span class="math">${x}</span> sans oublier les parenthèses :`,
+          `<span class="math"><i>f</i>(${x}) = ${a} × (${x})<sup>2</sup> ${b > 0 ? "+ " + b : "− " + Math.abs(b)} = ${a} × ${x * x} ${b > 0 ? "+ " + b : "− " + Math.abs(b)} = ${y}</span>.`
+        ],
+        explain: `Attention aux parenthèses : (${x})² = ${x * x}, donc ${a} × ${x * x} ${b > 0 ? "+ " + b : "− " + Math.abs(b)} = ${y}.`,
+        diagnose(parsed) {
+          if (x < 0 && Math.abs(parsed.val - (-a * x * x + b)) < 1e-6) {
+            return `Piège classique ! (${x})² vaut +${x * x}, et non −${x * x}.`;
+          }
+          return null;
+        }
+      };
+    }
+  },
+
+  2(diff = 2) {
+    // Notion 2: Vocabulaire ou antécédent d'un nombre par une fonction affine
+    if (diff === 1 && Math.random() < 0.45) {
+      const x = pick([-5, -3, -2, 2, 4, 6]), y = pick([7, 9, 11, 14, 18]);
+      const right = `L'image de ${x} est ${y} et un antécédent de ${y} est ${x}`;
+      return {
+        notionId: 2, diff: 1, type: "choice",
+        prompt: `L'égalité <span class="math"><i>f</i>(${x}) = ${y}</span> signifie que :`,
+        choices: makeUniqueChoices(right, [
+          `L'image de ${y} est ${x} et un antécédent de ${x} est ${y}`,
+          `Un antécédent de ${x} est ${y}`,
+          `${x} est l'image de ${y} par f`
+        ]),
+        steps: [
+          `Dans <span class="math"><i>f</i>(${x}) = ${y}</span>, le nombre entre parenthèses (${x}) est au départ : c'est un antécédent.`,
+          `Le résultat (${y}) est l'image de ${x}.`
+        ],
+        explain: `Dans f(départ) = arrivée, ${y} est l'image de ${x}, et ${x} est un antécédent de ${y}.`
+      };
+    }
+    const a = pick([-7, -5, -4, -3, -2, 2, 3, 4, 5, 6]);
+    const b = pick([-5, -3, -2, -1, 1, 2, 3, 4, 5]);
+    const k = diff === 1 ? 0 : pick([-4, -2, 0, 1, 3, 5]);
+    const sim = MATH.simp(k - b, a);
+    const ansPlain = MATH.fracPlain(sim.num, sim.den);
+    const wrongSign = MATH.fracPlain(-sim.num, sim.den);
+    const wrongAddB = MATH.fracPlain(k + b, a);
+    const inv = sim.num !== 0 ? MATH.fracPlain(sim.den, sim.num) : "1";
+
+    return {
+      notionId: 2, diff, type: diff === 3 ? "numeric" : "choice",
+      prompt: `Soit ${MATH.affineHTML(a, b)}. Déterminer un antécédent de <span class="math">${k}</span> par <span class="math"><i>f</i></span> (fraction exacte si besoin).`,
+      answerFrac: sim,
+      answerDisplay: ansPlain.replace("-", "−"),
+      choices: makeUniqueChoices(ansPlain.replace("-", "−"), [
+        wrongSign.replace("-", "−"),
+        wrongAddB.replace("-", "−"),
+        inv.replace("-", "−")
+      ]),
+      steps: [
+        `Chercher un antécédent de ${k} revient à résoudre <span class="math"><i>f</i>(<i>x</i>) = ${k}</span>.`,
+        `Donc <span class="math">${MATH.affineHTML(a, b, "f").replace(/<i>f<\/i>\(<i>x<\/i>\) = /, "")} = ${k}</span> ⟺ <span class="math">${a}<i>x</i> = ${k - b}</span>.`,
+        `En divisant par <span class="math">${a}</span> : <span class="math"><i>x</i> = ${MATH.fracHTML(sim.num, sim.den)}</span>.`
+      ],
+      explain: `On résout ${MATH.affinePlain(a, b)} = ${k}, ce qui donne ${a}x = ${k - b}, puis x = ${ansPlain.replace("-", "−")}.`,
+      diagnose(parsed) {
+        if (Math.abs(parsed.val - (a * k + b)) < 1e-5) return `Tu as calculé f(${k}) (l'image de ${k}) au lieu de résoudre f(x) = ${k} !`;
+        if (Math.abs(parsed.val + sim.num / sim.den) < 1e-4 && sim.num !== 0) return `Erreur de signe lors de la résolution ! Vérifie le signe en divisant par ${a}.`;
+        return null;
+      }
+    };
+  },
+
+  3(diff = 2) {
+    // Notion 3: Appartenance d'un point à Cf
+    const a = pick([1, 2, -1]), b = pick([-2, -1, 1, 2]), c = pick([-3, 0, 1, 2]);
+    const xm = pick([-3, -2, -1, 1, 2, 3]);
+    const fxm = a * xm * xm + b * xm + c;
+    const belongs = Math.random() < 0.5;
+    const delta = belongs ? 0 : pick([-3, -2, -1, 1, 2, 3]);
+    const ym = fxm + delta;
+    const expr = `${a === 1 ? "" : (a === -1 ? "−" : a)}<i>x</i><sup>2</sup> ${b > 0 ? "+ " + (b === 1 ? "" : b) + "<i>x</i>" : "− " + (b === -1 ? "" : Math.abs(b)) + "<i>x</i>"}${c === 0 ? "" : (c > 0 ? " + " + c : " − " + Math.abs(c))}`;
+
+    const okText = `Oui, car f(${xm}) = ${fxm} = yM`;
+    const noText = `Non, car f(${xm}) = ${fxm} ≠ ${ym}`;
+    const correctLabel = belongs ? okText : noText;
+
+    return {
+      notionId: 3, diff, type: "choice",
+      prompt: `Soit <span class="math"><i>f</i>(<i>x</i>) = ${expr}</span> définie sur <span class="math">ℝ</span>. Le point <span class="math"><i>M</i>(${xm} ; ${ym})</span> appartient-il à <span class="math">𝒞<sub><i>f</i></sub></span> ?`,
+      choices: makeUniqueChoices(correctLabel, [
+        belongs ? noText : okText,
+        `Non, car f(${xm}) = ${a * (xm * xm * -1) + b * xm + c} ≠ ${ym}`,
+        `Oui, car f(${ym}) = ${xm}`
+      ]),
+      steps: [
+        `On vérifie d'abord que <span class="math"><i>x<sub>M</sub></i> = ${xm} ∈ ℝ</span>.`,
+        `On calcule l'image de <span class="math">${xm}</span> : <span class="math"><i>f</i>(${xm}) = ${a}×(${xm})<sup>2</sup> + (${b})×(${xm}) + (${c}) = ${fxm}</span>.`,
+        belongs
+          ? `Comme <span class="math"><i>f</i>(${xm}) = ${ym} = <i>y<sub>M</sub></i></span>, le point <span class="math"><i>M</i></span> appartient à <span class="math">𝒞<sub><i>f</i></sub></span>.`
+          : `Comme <span class="math"><i>f</i>(${xm}) = ${fxm} ≠ ${ym}</span>, le point <span class="math"><i>M</i></span> n'appartient pas à <span class="math">𝒞<sub><i>f</i></sub></span>.`
+      ],
+      explain: `Il faut comparer f(${xm}) = ${fxm} à yM = ${ym}. ${belongs ? "Ils sont égaux : M ∈ Cf." : "Ils sont différents : M ∉ Cf."}`
+    };
+  },
+
+  4(diff = 2) {
+    // Notion 4: Parité
+    const pool = [
+      { expr: "<i>x</i><sup>2</sup> + 4", ans: "Paire", reason: "f(−x) = (−x)² + 4 = x² + 4 = f(x)" },
+      { expr: "3<i>x</i><sup>2</sup> − 1", ans: "Paire", reason: "f(−x) = 3(−x)² − 1 = 3x² − 1 = f(x)" },
+      { expr: "−2<i>x</i><sup>3</sup>", ans: "Impaire", reason: "f(−x) = −2(−x)³ = 2x³ = −f(x)" },
+      { expr: "<i>x</i><sup>3</sup> + 2<i>x</i>", ans: "Impaire", reason: "f(−x) = (−x)³ + 2(−x) = −x³ − 2x = −f(x)" },
+      { expr: "<span class='frac'><span class='num'>5</span><span class='den'><i>x</i><sup>2</sup> + 1</span></span>", ans: "Paire", reason: "f(−x) = 5 / ((−x)² + 1) = 5 / (x² + 1) = f(x)" },
+      { expr: "2<i>x</i> + 3", ans: "Ni paire ni impaire", reason: "f(−x) = −2x + 3 ≠ f(x) et ≠ −f(x)" },
+      { expr: "<i>x</i><sup>2</sup> + <i>x</i>", ans: "Ni paire ni impaire", reason: "f(−x) = x² − x ≠ f(x) et ≠ −f(x) (ex : f(1)=2 et f(−1)=0)" },
+      { expr: "<i>x</i><sup>3</sup> + 1", ans: "Ni paire ni impaire", reason: "f(−x) = −x³ + 1 ≠ f(x) et ≠ −f(x) (ex : f(1)=2 et f(−1)=0)" }
+    ];
+    if (diff === 1 && Math.random() < 0.45) {
+      const isEven = Math.random() < 0.5;
+      const a = pick([2, 3, 4, 5]), y = pick([-6, -4, 3, 5, 7]);
+      const ans = `${isEven ? y : -y}`;
+      return {
+        notionId: 4, diff: 1, type: "choice",
+        prompt: `Soit <span class="math"><i>f</i></span> une fonction <strong>${isEven ? "paire" : "impaire"}</strong> définie sur <span class="math">ℝ</span> telle que <span class="math"><i>f</i>(${a}) = ${y}</span>. Que vaut <span class="math"><i>f</i>(−${a})</span> ?`,
+        choices: makeUniqueChoices(ans, [`${isEven ? -y : y}`, "0", `${a}`]),
+        steps: [
+          isEven ? "Comme <i>f</i> est paire, <span class='math'><i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>)</span>." : "Comme <i>f</i> est impaire, <span class='math'><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>)</span>.",
+          `Donc <span class="math"><i>f</i>(−${a}) = ${ans}</span>.`
+        ],
+        explain: isEven ? `Fonction paire ⇒ f(−${a}) = f(${a}) = ${y}.` : `Fonction impaire ⇒ f(−${a}) = −f(${a}) = ${-y}.`
+      };
+    }
+
+    const item = pick(pool);
+    return {
+      notionId: 4, diff, type: "choice",
+      prompt: `Soit <span class="math"><i>f</i></span> définie sur <span class="math">ℝ</span> par <span class="math"><i>f</i>(<i>x</i>) = ${item.expr}</span>. Cette fonction est :`,
+      choices: makeUniqueChoices(item.ans, ["Paire", "Impaire", "Ni paire ni impaire", "Paire et impaire"]),
+      steps: [
+        "Pour tout réel <span class='math'><i>x</i> ∈ ℝ</span>, on a <span class='math'>−<i>x</i> ∈ ℝ</span>.",
+        `On calcule <span class="math"><i>f</i>(−<i>x</i>)</span> : <span class="math">${item.reason}</span>.`,
+        `Donc <span class="math"><i>f</i></span> est <strong>${item.ans.toLowerCase()}</strong>.`
+      ],
+      explain: item.reason
+    };
+  },
+
+  5(diff = 2) {
+    // Notion 5 : Lecture d'un tableau de signes
+    const r1 = pick([-5, -4, -3, -2]), r2 = pick([1, 2, 3, 4]);
+    const s1 = pick(["+", "-"]), s2 = s1 === "+" ? "-" : "+", s3 = s1;
+    const signs = [s1, s2, s3];
+    const table = MATH.signTableHTML({ label: "<i>f</i>(<i>x</i>)", roots: [`${r1 < 0 ? "−" + Math.abs(r1) : r1}`, `${r2}`], signs });
+
+    if (diff >= 2 && Math.random() < 0.5) {
+      const testZone = pick([0, 1, 2]);
+      const rawMid = Math.round((r1 + r2) / 2);
+      const tx = testZone === 0 ? r1 - 2 : (testZone === 1 ? (rawMid === 0 ? 0 : rawMid) : r2 + 2);
+      const txDisp = tx < 0 ? `−${Math.abs(tx)}` : `${tx}`;
+      const expected = signs[testZone] === "+" ? "Positif (> 0)" : "Négatif (< 0)";
+      const other = signs[testZone] === "+" ? "Négatif (< 0)" : "Positif (> 0)";
+      return {
+        notionId: 5, diff, type: "choice",
+        prompt: `On donne le tableau de signes d'une fonction <span class="math"><i>f</i></span> : ${table}Quel est le signe de <span class="math"><i>f</i>(${txDisp})</span> ?`,
+        choices: makeUniqueChoices(expected, [other, "Nul (= 0)", "Impossible à déterminer"]),
+        steps: [
+          `On situe <span class="math">${txDisp}</span> par rapport aux valeurs <span class="math">${r1 < 0 ? "−" + Math.abs(r1) : r1}</span> et <span class="math">${r2}</span>.`,
+          testZone === 0
+            ? `Comme <span class="math">${txDisp} &lt; ${r1 < 0 ? "−" + Math.abs(r1) : r1}</span>, on lit la 1re colonne : le signe est <b>${signs[0] === "+" ? "+" : "−"}</b>.`
+            : (testZone === 1
+              ? `Comme <span class="math">${r1 < 0 ? "−" + Math.abs(r1) : r1} &lt; ${txDisp} &lt; ${r2}</span>, on lit l'intervalle central : le signe est <b>${signs[1] === "+" ? "+" : "−"}</b>.`
+              : `Comme <span class="math">${txDisp} &gt; ${r2}</span>, on lit la dernière colonne : le signe est <b>${signs[2] === "+" ? "+" : "−"}</b>.`)
+        ],
+        explain: `Sur l'intervalle contenant ${txDisp}, la ligne f(x) indique le signe « ${signs[testZone] === "+" ? "+" : "−"} », donc f(${txDisp}) est ${expected.toLowerCase()}.`
+      };
+    } else {
+      const askPos = Math.random() < 0.5;
+      const targetSign = askPos ? "+" : "-";
+      const r1d = r1 < 0 ? `−${Math.abs(r1)}` : `${r1}`;
+      const intUnion = `]−∞ ; ${r1d}[ ∪ ]${r2} ; +∞[`;
+      const intMid = `]${r1d} ; ${r2}[`;
+      const correct = (s1 === targetSign) ? intUnion : intMid;
+      const wrong1 = (s1 === targetSign) ? intMid : intUnion;
+      return {
+        notionId: 5, diff, type: "choice",
+        prompt: `D'après le tableau de signes suivant : ${table}Sur quel ensemble a-t-on <span class="math"><i>f</i>(<i>x</i>) ${askPos ? "&gt;" : "&lt;"} 0</span> ?`,
+        choices: makeUniqueChoices(correct, [wrong1, `]−∞ ; ${r1d}[`, `]${r2} ; +∞[`]),
+        steps: [
+          `On repère dans la ligne de <span class="math"><i>f</i>(<i>x</i>)</span> les cases contenant le signe <b>${targetSign === "+" ? "+" : "−"}</b>.`,
+          `On lit ensuite les intervalles correspondants sur la première ligne (celle de <span class="math"><i>x</i></span>) : <span class="math">${correct}</span>.`
+        ],
+        explain: `On cherche le signe « ${targetSign === "+" ? "+" : "−"} » dans la ligne f(x) et on lit l'ensemble des abscisses x correspondantes : ${correct}.`
+      };
+    }
+  },
+
+  6(diff = 2, forceChoice = false) {
+    // Notion 6 : Fonction affine f(x) = ax + b (a != 0)
+    const a = pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]);
+    const b = pick([-9, -8, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 8, 9]);
+    const sim = MATH.simp(-b, a);
+    const rootPlain = MATH.fracPlain(sim.num, sim.den);
+    const rootDisp = rootPlain.replace("-", "−");
+    const rootHTML = MATH.fracHTML(sim.num, sim.den);
+    const expectedSigns = a < 0 ? ["+", "-"] : ["-", "+"];
+
+    if (!forceChoice && diff >= 2) {
+      return {
+        notionId: 6, diff, type: "signtable",
+        prompt: `Dresser le tableau de signes de la fonction affine ${MATH.affineHTML(a, b)} définie sur <span class="math">ℝ</span> (entre la valeur exacte qui annule puis clique sur les cases de signes).`,
+        a, b,
+        fnLabel: MATH.affineHTML(a, b, "f").replace(/<i>f<\/i>\(<i>x<\/i>\) = /, ""),
+        rootFrac: sim,
+        expectedSigns,
+        steps: [
+          `On repère le coefficient directeur : <span class="math"><i>a</i> = ${a < 0 ? "−" + Math.abs(a) : a}</span> (${a < 0 ? "négatif" : "positif"}).`,
+          `On résout <span class="math">${MATH.affineHTML(a, b, "f").replace(/<i>f<\/i>\(<i>x<\/i>\) = /, "")} = 0</span> ⟺ <span class="math">${a < 0 ? "−" + Math.abs(a) : a}<i>x</i> = ${-b < 0 ? "−" + Math.abs(b) : -b}</span> ⟺ <span class="math"><i>x</i> = ${rootHTML}</span>.`,
+          `Comme <span class="math"><i>a</i> ${a < 0 ? "&lt;" : "&gt;"} 0</span>, les signes sont <b>${expectedSigns[0]}</b> avant ${rootHTML}, puis <b>${expectedSigns[1] === "-" ? "−" : "+"}</b> après.`
+        ]
+      };
+    }
+
+    if (diff === 1 || Math.random() < 0.5) {
+      const wrongSign = MATH.fracPlain(-sim.num, sim.den).replace("-", "−");
+      const wrongBOverA = MATH.fracPlain(a, -b).replace("-", "−");
+      const plusVal = `${sim.num + 1}`;
+      return {
+        notionId: 6, diff, type: "choice",
+        prompt: `Pour quelle valeur de <span class="math"><i>x</i></span> la fonction affine ${MATH.affineHTML(a, b)} s'annule-t-elle ?`,
+        choices: makeUniqueChoices(rootDisp, [wrongSign, wrongBOverA, plusVal]),
+        steps: [
+          `On résout <span class="math">${MATH.affineHTML(a, b, "f").replace(/<i>f<\/i>\(<i>x<\/i>\) = /, "")} = 0</span>.`,
+          `<span class="math"><i>x</i> = −<span class="frac"><span class="num">${b < 0 ? "(" + b + ")" : b}</span><span class="den">${a}</span></span> = ${rootHTML}</span>.`
+        ],
+        explain: `ax + b = 0 donne x = −b/a = ${rootDisp}.`
+      };
+    }
+
+    const ansText = `${expectedSigns[0] === "+" ? "+" : "−"} avant ${rootDisp}, puis ${expectedSigns[1] === "+" ? "+" : "−"} après ${rootDisp}`;
+    const invText = `${expectedSigns[1] === "+" ? "+" : "−"} avant ${rootDisp}, puis ${expectedSigns[0] === "+" ? "+" : "−"} après ${rootDisp}`;
+    const wrongRootDisp = MATH.fracPlain(-sim.num, sim.den).replace("-", "−");
+    return {
+      notionId: 6, diff, type: "choice",
+      prompt: `Quel est le signe de ${MATH.affineHTML(a, b)} sur <span class="math">ℝ</span> ?`,
+      choices: makeUniqueChoices(ansText, [
+        invText,
+        `${expectedSigns[0] === "+" ? "+" : "−"} avant ${wrongRootDisp}, puis ${expectedSigns[1] === "+" ? "+" : "−"} après ${wrongRootDisp}`,
+        `Toujours ${a > 0 ? "positif (+)" : "négatif (−)"} sur ℝ`
+      ]),
+      steps: [
+        `La fonction s'annule en <span class="math"><i>x</i> = ${rootHTML}</span>.`,
+        `Comme <span class="math"><i>a</i> = ${a < 0 ? "−" + Math.abs(a) : a} ${a < 0 ? "&lt;" : "&gt;"} 0</span>, la droite ${a < 0 ? "descend" : "monte"} : le signe est d'abord <b>${expectedSigns[0] === "+" ? "+" : "−"}</b> puis <b>${expectedSigns[1] === "+" ? "+" : "−"}</b>.`
+      ],
+      explain: `f(x) = 0 en x = ${rootDisp}. Comme a = ${a} ${a < 0 ? "< 0" : "> 0"}, les signes sont ${expectedSigns[0]} puis ${expectedSigns[1]}.`
+    };
+  }
+};
+
+/* ============================================================================
+   6. GESTION DE L'ÉTAT & SAUVEGARDE LOCALE
+   ============================================================================ */
+const STORAGE_KEY = "chap3_fonctions_seconde_v1";
+const DEFAULT_STATE = {
+  theme: null,
+  activeNav: "dashboard",
+  activeNotion: 1,
+  masteredNotions: [],
+  solvedIds: [],
+  extraSolvedCount: 0,
+  bestQuizFinal: null,
+  notionQuizBest: {}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_STATE };
+    const parsed = JSON.parse(raw);
+    return { ...DEFAULT_STATE, ...parsed };
+  } catch (e) {
+    return { ...DEFAULT_STATE };
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
+}
+
+let STATE = loadState();
+
+function escHTML(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+}
+
+/* ============================================================================
+   7. NAVIGATION & THÈME
+   ============================================================================ */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const current = document.documentElement.getAttribute("data-theme") ||
+    (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  themeToggle.textContent = current === "dark" ? "☀️" : "🌙";
+}
+if (STATE.theme) applyTheme(STATE.theme); else applyTheme(null);
+
+themeToggle.addEventListener("click", () => {
+  const isDark = (document.documentElement.getAttribute("data-theme") ||
+    (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  STATE.theme = isDark ? "light" : "dark";
+  applyTheme(STATE.theme);
+  saveState();
+});
+
+function goTo(viewId, notionId = null) {
+  if (notionId !== null) STATE.activeNotion = notionId;
+  STATE.activeNav = viewId;
+  saveState();
+
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === viewId));
+  document.querySelectorAll("[data-nav]").forEach(b => {
+    if (b.closest(".desktop-nav") || b.closest(".tabbar")) {
+      b.classList.toggle("active", b.dataset.nav === viewId);
+    }
+  });
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (viewId === "dashboard") renderDashboard();
+  else if (viewId === "cours") renderCourse();
+  else if (viewId === "exercices") renderExercises();
+  else if (viewId === "quiz") { if (!quizSession) renderQuizHome(); }
+  else if (viewId === "fiche") renderFiche();
+}
+
+document.addEventListener("click", e => {
+  const navBtn = e.target.closest("[data-nav]");
+  if (navBtn) {
+    const target = navBtn.dataset.nav;
+    const nId = navBtn.dataset.notion ? Number(navBtn.dataset.notion) : null;
+    goTo(target, nId);
+  }
+});
+
+/* ============================================================================
+   8. RENDU DU TABLEAU DE BORD
+   ============================================================================ */
+function renderDashboard() {
+  const masteredCount = STATE.masteredNotions.length;
+  const totalExos = STATE.solvedIds.length + (STATE.extraSolvedCount || 0);
+  const quizBest = STATE.bestQuizFinal;
+
+  const pct = Math.round(
+    (masteredCount / 6) * 60 +
+    Math.min(1, totalExos / 10) * 20 +
+    ((quizBest || 0) / 12) * 20
+  );
+
+  document.getElementById("dashProgressBar").style.width = `${pct}%`;
+  document.getElementById("dashProgressPct").textContent = `${pct}%`;
+  document.getElementById("kpiNotions").textContent = `${masteredCount}/6`;
+  document.getElementById("kpiExos").textContent = `${totalExos}`;
+  document.getElementById("kpiQuiz").textContent = quizBest !== null ? `${quizBest}/12` : "–";
+
+  const tipIdx = new Date().getDate() % TIPS.length;
+  document.getElementById("dashTipText").textContent = TIPS[tipIdx];
+
+  const grid = document.getElementById("dashNotionGrid");
+  grid.innerHTML = NOTIONS.map(n => {
+    const done = STATE.masteredNotions.includes(n.id);
+    return `
+      <button type="button" class="notion-tile ${done ? "mastered" : ""}" data-nav="cours" data-notion="${n.id}">
+        <div class="notion-tile-top">
+          <span class="badge ${done ? "green" : ""}">${done ? "✓ Maîtrisée" : `Notion ${n.id}`}</span>
+          <span style="font-size:.82rem;color:var(--blue);font-weight:700;">Ouvrir →</span>
+        </div>
+        <h3>${n.title}</h3>
+        <p>${n.subtitle}</p>
+      </button>
+    `;
+  }).join("");
+}
+
+let resetConfirmTimer = null;
+const resetBtn = document.getElementById("resetProgressBtn");
+resetBtn.addEventListener("click", () => {
+  if (resetBtn.dataset.confirm === "1") {
+    clearTimeout(resetConfirmTimer);
+    resetBtn.dataset.confirm = "0";
+    resetBtn.textContent = "Réinitialiser ma progression";
+    const keptTheme = STATE.theme;
+    STATE = { ...DEFAULT_STATE, theme: keptTheme };
+    saveState();
+    renderDashboard();
+  } else {
+    resetBtn.dataset.confirm = "1";
+    resetBtn.textContent = "Confirmer la remise à zéro ?";
+    resetConfirmTimer = setTimeout(() => {
+      resetBtn.dataset.confirm = "0";
+      resetBtn.textContent = "Réinitialiser ma progression";
+    }, 4000);
+  }
+});
+
+/* ============================================================================
+   9. RENDU DU COURS INTERACTIF
+   ============================================================================ */
+function renderCourse() {
+  const sel = document.getElementById("courseSelector");
+  sel.innerHTML = NOTIONS.map(n => {
+    const active = n.id === STATE.activeNotion;
+    const done = STATE.masteredNotions.includes(n.id);
+    return `<button type="button" class="chip ${active ? "active" : ""} ${done ? "done" : ""}" data-select-notion="${n.id}" role="tab" aria-selected="${active}">
+      ${done ? "✓ " : ""}${n.id}. ${n.shortTitle}
+    </button>`;
+  }).join("");
+
+  const notion = NOTIONS.find(n => n.id === STATE.activeNotion) || NOTIONS[0];
+  const isDone = STATE.masteredNotions.includes(notion.id);
+  const host = document.getElementById("courseContent");
+
+  host.innerHTML = `
+    <article class="card blue">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <span class="badge ${isDone ? "green" : ""}">${isDone ? "✓ Notion maîtrisée" : `Notion ${notion.id} sur 6`}</span>
+        <button type="button" class="btn btn-sm ${isDone ? "btn-green" : "btn-soft"}" id="toggleMasterBtn">
+          ${isDone ? "✓ Maîtrisée (cliquer pour retirer)" : "Marquer comme maîtrisée"}
+        </button>
+      </div>
+      <h2 style="font-size:1.3rem;">${notion.title}</h2>
+      <p style="color:var(--ink-soft);margin-bottom:14px;">${notion.intro}</p>
+
+      <h3 style="font-size:1.02rem;margin-top:14px;">📖 1. Notions du cours</h3>
+      ${notion.courseBlocks.map(b => `
+        <div class="box ${b.type}">
+          <div class="box-head">
+            <span class="box-title">${b.title}</span>
+            <span class="badge ${b.type === "comp" ? "purple" : (b.type === "note" ? "amber" : (b.type === "prop" ? "green" : ""))}">${b.badge}</span>
+          </div>
+          ${b.html}
+        </div>
+      `).join("")}
+
+      <h3 style="font-size:1.02rem;margin-top:18px;">🎛️ 2. Visualisation &amp; manipulation</h3>
+      <div id="courseLabHost"></div>
+
+      <h3 style="font-size:1.02rem;margin-top:18px;">📌 3. Formules &amp; repères clés</h3>
+      ${notion.formulas.map(f => `
+        <div class="formula-block">
+          <div style="width:100%;font-weight:700;">${f.expr}</div>
+          <div style="font-family:var(--sans);font-size:.86rem;color:var(--ink-soft);">${f.desc}</div>
+        </div>
+      `).join("")}
+
+      <h3 style="font-size:1.02rem;margin-top:18px;">📝 4. Exemples corrigés pas à pas</h3>
+      ${notion.examples.map(ex => `
+        <div class="box" style="background:var(--paper-alt);">
+          <div class="box-head">
+            <span class="box-title">${ex.title}</span>
+            <span class="badge ${ex.isComplement ? "purple" : "neutral"}">${ex.isComplement ? "Complément d'application" : "Cours / Cahier"}</span>
+          </div>
+          <ol>${ex.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+        </div>
+      `).join("")}
+
+      <div class="rev-grid" style="margin-top:14px;">
+        <div class="box prop" style="margin:0;">
+          <div class="box-head"><span class="box-title">✅ 5. À retenir</span></div>
+          <ul>${notion.takeaways.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>
+        <div class="box warn" style="margin:0;">
+          <div class="box-head"><span class="box-title">⚠️ 6. Erreurs fréquentes</span></div>
+          <ul>${notion.mistakes.map(m => `<li><strong>Piège :</strong> ${escHTML(m.wrong)}<br><strong>Réflexe :</strong> ${escHTML(m.fix)}</li>`).join("")}</ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.02rem;margin-top:18px;">⚡ 7. Vérification rapide</h3>
+      <div class="box" id="cpBox" style="background:var(--paper-alt);">
+        <p style="font-weight:600;">${notion.checkpoint.question}</p>
+        <div id="cpChoices">
+          ${notion.checkpoint.choices.map((c, idx) => `<button type="button" class="choice-btn" data-cp-idx="${idx}">${escHTML(c)}</button>`).join("")}
+        </div>
+        <div class="feedback" id="cpFeedback"></div>
+      </div>
+
+      <div class="course-nav-footer">
+        ${notion.id > 1
+          ? `<button type="button" class="btn btn-soft btn-sm" data-select-notion="${notion.id - 1}">← Notion ${notion.id - 1}</button>`
+          : `<span></span>`}
+        ${notion.id < 6
+          ? `<button type="button" class="btn btn-primary btn-sm" data-select-notion="${notion.id + 1}">Notion suivante (${notion.id + 1}) →</button>`
+          : `<button type="button" class="btn btn-green btn-sm" data-nav="exercices">Passer aux exercices →</button>`}
+      </div>
+    </article>
+  `;
+
+  mountLab(notion.labId, document.getElementById("courseLabHost"));
+}
+
+document.getElementById("cours").addEventListener("click", e => {
+  const selBtn = e.target.closest("[data-select-notion]");
+  if (selBtn) {
+    STATE.activeNotion = Number(selBtn.dataset.selectNotion);
+    saveState();
+    renderCourse();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  if (e.target.closest("#toggleMasterBtn")) {
+    const id = STATE.activeNotion;
+    const idx = STATE.masteredNotions.indexOf(id);
+    if (idx === -1) STATE.masteredNotions.push(id);
+    else STATE.masteredNotions.splice(idx, 1);
+    saveState();
+    renderCourse();
+    return;
+  }
+  const cpBtn = e.target.closest("[data-cp-idx]");
+  if (cpBtn) {
+    const notion = NOTIONS.find(n => n.id === STATE.activeNotion);
+    const picked = Number(cpBtn.dataset.cpIdx);
+    const ok = picked === notion.checkpoint.correctIdx;
+    document.querySelectorAll("#cpChoices .choice-btn").forEach((b, i) => {
+      b.disabled = true;
+      if (i === notion.checkpoint.correctIdx) b.classList.add("correct");
+      else if (i === picked) b.classList.add("wrong");
+    });
+    const fb = document.getElementById("cpFeedback");
+    fb.className = `feedback show ${ok ? "ok" : "ko"}`;
+    fb.innerHTML = `<strong>${ok ? "✅ Exact !" : "❌ Pas tout à fait."}</strong> ${escHTML(notion.checkpoint.explain)}`;
+  }
+});
+
+/* ============================================================================
+   10. RENDU DES EXERCICES PROGRESSIFS
+   ============================================================================ */
+let exoFilter = { notion: "all", diff: "all" };
+let exoPool = [];
+
+function buildExercisePool() {
+  const courseN5 = {
+    id: "c-sign-poly",
+    notionId: 5,
+    diff: 1,
+    type: "choice",
+    sourceTag: "Polycopié — Exemple f(x) = x² + 3x",
+    prompt: `D'après le tableau de signes du cours pour <span class="math"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 3<i>x</i></span> : ${MATH.signTableHTML({ label: "<i>f</i>(<i>x</i>)", roots: ["−3", "0"], signs: ["+", "-", "+"] })} Sur quel intervalle <span class="math"><i>f</i>(<i>x</i>)</span> est-elle <strong>négative ou nulle</strong> (<span class="math"><i>f</i>(<i>x</i>) ≤ 0</span>) ?`,
+    choices: [
+      { label: "[−3 ; 0]", correct: true },
+      { label: "]−∞ ; −3] ∪ [0 ; +∞[", correct: false },
+      { label: "[−3 ; +∞[", correct: false },
+      { label: "[−2,25 ; 0]", correct: false }
+    ],
+    steps: [
+      "On cherche où la ligne de <span class='math'><i>f</i>(<i>x</i>)</span> affiche le signe <span class='sign-minus'>−</span> ou <span class='math'>0</span>.",
+      "C'est le cas entre <span class='math'>−3</span> et <span class='math'>0</span> inclus, soit l'intervalle fermé <span class='math'>[−3 ; 0]</span>."
+    ]
+  };
+
+  const fixed = [...getCourseExercises(), courseN5];
+  const generated = [];
+  for (let n = 1; n <= 6; n++) {
+    const e1 = GEN[n](1, false);
+    e1.id = `gen-${n}-a-${Math.random().toString(36).slice(2, 6)}`;
+    e1.sourceTag = "Série interactive";
+    generated.push(e1);
+
+    const e2 = GEN[n](pick([2, 3]), false);
+    e2.id = `gen-${n}-b-${Math.random().toString(36).slice(2, 6)}`;
+    e2.sourceTag = "Série interactive";
+    generated.push(e2);
+  }
+  exoPool = [...fixed, ...generated];
+}
+
+function markExoSolved(exoId) {
+  if (exoId.startsWith("c-")) {
+    if (!STATE.solvedIds.includes(exoId)) STATE.solvedIds.push(exoId);
+  } else {
+    STATE.extraSolvedCount = (STATE.extraSolvedCount || 0) + 1;
+  }
+  saveState();
+}
+
+function renderExercises() {
+  if (exoPool.length === 0) buildExercisePool();
+
+  const fnRow = document.getElementById("exoFilterNotion");
+  fnRow.innerHTML = `<button type="button" class="chip ${exoFilter.notion === "all" ? "active" : ""}" data-efn="all">Toutes (6)</button>` +
+    NOTIONS.map(n => `<button type="button" class="chip ${exoFilter.notion === n.id ? "active" : ""}" data-efn="${n.id}">${n.id}. ${n.shortTitle}</button>`).join("");
+
+  const fdRow = document.getElementById("exoFilterDiff");
+  const diffs = [["all", "Tous niveaux"], [1, "Niveau 1 · Bases"], [2, "Niveau 2 · Méthode"], [3, "Niveau 3 · Défi"]];
+  fdRow.innerHTML = diffs.map(([val, lbl]) => `<button type="button" class="chip ${exoFilter.diff === val ? "active" : ""}" data-efd="${val}">${lbl}</button>`).join("");
+
+  const filtered = exoPool.filter(ex =>
+    (exoFilter.notion === "all" || ex.notionId === exoFilter.notion) &&
+    (exoFilter.diff === "all" || ex.diff === exoFilter.diff)
+  );
+
+  const container = document.getElementById("exoContainer");
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="card plain"><p style="margin:0;">Aucun exercice pour cette combinaison. Essaie « Tous niveaux » ou génère une nouvelle série.</p></div>`;
+    return;
+  }
+
+  const diffLabels = { 1: ["Niveau 1", "green"], 2: ["Niveau 2", "amber"], 3: ["Niveau 3", "red"] };
+
+  container.innerHTML = filtered.map((exo, idx) => {
+    const [dLbl, dCol] = diffLabels[exo.diff] || ["Niveau 1", "green"];
+    const solved = STATE.solvedIds.includes(exo.id);
+    const nTitle = NOTIONS.find(n => n.id === exo.notionId)?.shortTitle || "";
+
+    let interactionHTML = "";
+    if (exo.type === "choice") {
+      interactionHTML = `<div class="exo-choices" data-exo-id="${exo.id}">
+        ${exo.choices.map((c, i) => `<button type="button" class="choice-btn" data-exo-choice="${i}" data-eid="${exo.id}">${escHTML(c.label)}</button>`).join("")}
+      </div>`;
+    } else if (exo.type === "numeric") {
+      interactionHTML = `
+        <div class="exo-input-row">
+          <input type="text" class="exo-num-input" data-eid="${exo.id}" placeholder="Ex : -2/7 ou 12,5" aria-label="Ta réponse numérique ou fractionnaire">
+          <button type="button" class="btn btn-primary" data-check-num="${exo.id}">Vérifier</button>
+        </div>
+      `;
+    } else if (exo.type === "signtable") {
+      interactionHTML = `
+        <div class="table-scroll">
+          <table class="sign-table" data-st-id="${exo.id}">
+            <tr class="x-row">
+              <th class="col-label"><span class="math"><i>x</i></span></th>
+              <td class="inf-l"><span class="math">−∞</span></td>
+              <td class="z-col"><input type="text" class="root-mini-input" data-st-root="${exo.id}" placeholder="x₀" aria-label="Valeur qui annule la fonction"></td>
+              <td class="inf-r"><span class="math">+∞</span></td>
+            </tr>
+            <tr class="sign-row">
+              <th class="col-label"><span class="math">${exo.fnLabel}</span></th>
+              <td><button type="button" class="sign-toggle-btn" data-st-btn="0" data-eid="${exo.id}" data-val="?" aria-label="Signe à gauche">?</button></td>
+              <td class="z-col"><span class="z-pill">0</span></td>
+              <td><button type="button" class="sign-toggle-btn" data-st-btn="1" data-eid="${exo.id}" data-val="?" aria-label="Signe à droite">?</button></td>
+            </tr>
+          </table>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-check-st="${exo.id}">Vérifier le tableau</button>
+      `;
+    }
+
+    return `
+      <div class="card ${solved ? "green" : "blue"}" id="card-${exo.id}">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="badge">Notion ${exo.notionId} · ${nTitle}</span>
+          <span class="badge ${dCol}">${dLbl}</span>
+          <span class="badge neutral">${exo.sourceTag}</span>
+          ${solved ? `<span class="badge green">✓ Réussi</span>` : ""}
+        </div>
+        <div style="margin-bottom:10px;"><strong>Exercice ${idx + 1}.</strong> ${exo.prompt}</div>
+        ${interactionHTML}
+        <div class="feedback" id="fb-${exo.id}"></div>
+        <div id="steps-${exo.id}">
+          ${exo.steps.map((s, si) => `<div class="step-item" data-step="${si}"><strong>Étape ${si + 1} :</strong> ${s}</div>`).join("")}
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-soft btn-sm" data-reveal-step="${exo.id}" data-shown="0">💡 Voir l'étape 1 →</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("regenExosBtn").addEventListener("click", () => {
+  buildExercisePool();
+  renderExercises();
+});
+
+document.getElementById("exercices").addEventListener("click", e => {
+  const fnBtn = e.target.closest("[data-efn]");
+  if (fnBtn) {
+    exoFilter.notion = fnBtn.dataset.efn === "all" ? "all" : Number(fnBtn.dataset.efn);
+    renderExercises();
+    return;
+  }
+  const fdBtn = e.target.closest("[data-efd]");
+  if (fdBtn) {
+    exoFilter.diff = fdBtn.dataset.efd === "all" ? "all" : Number(fdBtn.dataset.efd);
+    renderExercises();
+    return;
+  }
+
+  // QCM choice in exercises
+  const cBtn = e.target.closest("[data-exo-choice]");
+  if (cBtn) {
+    const eid = cBtn.dataset.eid;
+    const exo = exoPool.find(x => x.id === eid);
+    if (!exo) return;
+    const idx = Number(cBtn.dataset.exoChoice);
+    const chosen = exo.choices[idx];
+    const btns = document.querySelectorAll(`[data-eid="${eid}"][data-exo-choice]`);
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (exo.choices[i].correct) b.classList.add("correct");
+      else if (i === idx) b.classList.add("wrong");
+    });
+    const fb = document.getElementById(`fb-${eid}`);
+    fb.className = `feedback show ${chosen.correct ? "ok" : "ko"}`;
+    fb.innerHTML = chosen.correct
+      ? `<strong>✅ Bravo, c'est exact !</strong>${exo.explain ? " " + escHTML(exo.explain) : ""}`
+      : `<strong>❌ Ce n'est pas la bonne réponse.</strong> Débloque les étapes ci-dessous pour comprendre la méthode.`;
+    if (chosen.correct) markExoSolved(eid);
+    return;
+  }
+
+  // Numeric / fraction check
+  const nBtn = e.target.closest("[data-check-num]");
+  if (nBtn) {
+    verifyNumericExo(nBtn.dataset.checkNum);
+    return;
+  }
+
+  // Sign table toggle + / -
+  const stToggle = e.target.closest("[data-st-btn]");
+  if (stToggle) {
+    const next = stToggle.dataset.val === "?" ? "+" : (stToggle.dataset.val === "+" ? "-" : "+");
+    stToggle.dataset.val = next;
+    stToggle.textContent = next === "-" ? "−" : "+";
+    return;
+  }
+
+  // Sign table check
+  const stCheck = e.target.closest("[data-check-st]");
+  if (stCheck) {
+    const eid = stCheck.dataset.checkSt;
+    const exo = exoPool.find(x => x.id === eid);
+    if (!exo) return;
+    const rootInput = document.querySelector(`[data-st-root="${eid}"]`);
+    const b0 = document.querySelector(`[data-st-btn="0"][data-eid="${eid}"]`);
+    const b1 = document.querySelector(`[data-st-btn="1"][data-eid="${eid}"]`);
+    const fb = document.getElementById(`fb-${eid}`);
+
+    const parsed = MATH.parseInput(rootInput.value);
+    const targetVal = exo.rootFrac.num / exo.rootFrac.den;
+    const s0 = b0.dataset.val, s1 = b1.dataset.val;
+
+    if (!parsed) {
+      fb.className = "feedback show ko";
+      fb.innerHTML = "⚠️ Entre d'abord la valeur de <span class='math'><i>x</i></span> qui annule la fonction dans la case <span class='math'>x₀</span> (ex : <code>4/3</code> ou <code>-2</code>).";
+      return;
+    }
+    if (s0 === "?" || s1 === "?") {
+      fb.className = "feedback show ko";
+      fb.innerHTML = "⚠️ Clique sur les deux cases <strong>?</strong> de la deuxième ligne pour choisir les signes <strong>+</strong> ou <strong>−</strong>.";
+      return;
+    }
+
+    if (!MATH.isTerminating(exo.rootFrac.den) && !parsed.isFrac && Math.abs(parsed.val - targetVal) < 0.05) {
+      fb.className = "feedback show ko";
+      fb.innerHTML = `⚠️ Tu as entré une valeur approchée. En Seconde, écris la valeur exacte sous forme de fraction (ex : <code>${MATH.fracPlain(exo.rootFrac.num, exo.rootFrac.den)}</code>).`;
+      return;
+    }
+
+    const rootOk = Math.abs(parsed.val - targetVal) < 1e-5;
+    const signsOk = s0 === exo.expectedSigns[0] && s1 === exo.expectedSigns[1];
+
+    if (rootOk && signsOk) {
+      fb.className = "feedback show ok";
+      fb.innerHTML = `<strong>✅ Parfait !</strong> La valeur d'annulation est bien <span class="math">${MATH.fracHTML(exo.rootFrac.num, exo.rootFrac.den)}</span> et les signes sont exacts (<span class="math"><i>a</i> = ${exo.a} ${exo.a < 0 ? "&lt;" : "&gt;"} 0</span>).`;
+      markExoSolved(eid);
+    } else if (!rootOk && signsOk) {
+      fb.className = "feedback show ko";
+      fb.innerHTML = `<strong>❌ Les signes sont bons, mais pas la valeur d'annulation !</strong> Résous l'équation pour trouver <span class="math"><i>x</i> = −<i>b</i>/<i>a</i></span>.`;
+    } else if (rootOk && !signsOk) {
+      fb.className = "feedback show ko";
+      fb.innerHTML = `<strong>❌ La valeur d'annulation est bonne, mais les signes sont inversés !</strong> Regarde le signe de <span class="math"><i>a</i> = ${exo.a}</span> : comme <span class="math"><i>a</i> ${exo.a < 0 ? "&lt; 0" : "&gt; 0"}</span>, les signes sont <b>${exo.expectedSigns[0]}</b> puis <b>${exo.expectedSigns[1] === "-" ? "−" : "+"}</b>.`;
+    } else {
+      fb.className = "feedback show ko";
+      fb.innerHTML = `<strong>❌ À revoir :</strong> vérifie à la fois la valeur qui annule <span class="math"><i>ax</i> + <i>b</i> = 0</span> et le signe de <span class="math"><i>a</i> = ${exo.a}</span>. Débloque les étapes si besoin.`;
+    }
+    return;
+  }
+
+  // Reveal step by step
+  const stepBtn = e.target.closest("[data-reveal-step]");
+  if (stepBtn) {
+    const eid = stepBtn.dataset.revealStep;
+    const exo = exoPool.find(x => x.id === eid);
+    if (!exo) return;
+    let shown = Number(stepBtn.dataset.shown) + 1;
+    stepBtn.dataset.shown = shown;
+    document.querySelectorAll(`#steps-${eid} .step-item`).forEach((el, i) => {
+      if (i < shown) el.classList.add("show");
+    });
+    if (shown >= exo.steps.length) {
+      stepBtn.textContent = "Toutes les étapes affichées ✓";
+      stepBtn.disabled = true;
+    } else {
+      stepBtn.textContent = `💡 Voir l'étape ${shown + 1} →`;
+    }
+  }
+});
+
+document.getElementById("exercices").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.classList.contains("exo-num-input")) {
+    verifyNumericExo(e.target.dataset.eid);
+  }
+});
+
+function verifyNumericExo(eid) {
+  const exo = exoPool.find(x => x.id === eid);
+  const input = document.querySelector(`.exo-num-input[data-eid="${eid}"]`);
+  const fb = document.getElementById(`fb-${eid}`);
+  if (!exo || !input) return;
+
+  const parsed = MATH.parseInput(input.value);
+  if (!parsed) {
+    fb.className = "feedback show ko";
+    fb.innerHTML = "⚠️ Saisis un nombre ou une fraction valide (ex : <code>-2/7</code>, <code>12,5</code> ou <code>3</code>).";
+    return;
+  }
+
+  const targetVal = exo.answerFrac.num / exo.answerFrac.den;
+  if (!MATH.isTerminating(exo.answerFrac.den) && !parsed.isFrac && Math.abs(parsed.val - targetVal) < 0.05) {
+    fb.className = "feedback show ko";
+    fb.innerHTML = `⚠️ Valeur approchée détectée ! Donne la valeur <strong>exacte</strong> sous forme de fraction (ex : <code>${MATH.fracPlain(exo.answerFrac.num, exo.answerFrac.den)}</code>).`;
+    return;
+  }
+
+  if (Math.abs(parsed.val - targetVal) < 1e-5) {
+    fb.className = "feedback show ok";
+    fb.innerHTML = `<strong>✅ Exact !</strong> La réponse est bien <span class="math">${MATH.fracHTML(exo.answerFrac.num, exo.answerFrac.den)}</span>.`;
+    markExoSolved(eid);
+  } else {
+    const diag = exo.diagnose ? exo.diagnose(parsed) : null;
+    fb.className = "feedback show ko";
+    fb.innerHTML = `<strong>❌ Pas encore.</strong> ${diag ? escHTML(diag) : "Vérifie ton calcul ou débloque les étapes ci-dessous."}`;
+  }
+}
+
+/* ============================================================================
+   11. RENDU DU QUIZ (PAR NOTION ET BILAN DE CHAPITRE)
+   ============================================================================ */
+let quizSession = null;
+
+function renderQuizHome() {
+  quizSession = null;
+  const area = document.getElementById("quizArea");
+  area.innerHTML = `
+    <div class="card blue">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <span class="badge">Recommandé avant un contrôle</span>
+        <span class="badge neutral">Meilleur score : ${STATE.bestQuizFinal !== null ? STATE.bestQuizFinal + "/12" : "–"}</span>
+      </div>
+      <h3>🏆 Quiz complet du chapitre (12 questions)</h3>
+      <p style="color:var(--ink-soft);">2 questions par notion, générées aléatoirement, avec bilan détaillé indiquant les notions maîtrisées et celles à retravailler.</p>
+      <button type="button" class="btn btn-primary" id="startFinalQuizBtn">Lancer le quiz complet (12 questions)</button>
+    </div>
+
+    <div class="section-head" style="margin-top:18px;">
+      <div><h3 style="font-size:1.1rem;">🎯 Quiz ciblés par notion (5 questions)</h3></div>
+    </div>
+    <div class="notion-grid">
+      ${NOTIONS.map(n => {
+        const best = STATE.notionQuizBest[n.id];
+        return `
+          <div class="card plain" style="margin-bottom:0;padding:14px;">
+            <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:6px;">
+              <span class="badge">Notion ${n.id}</span>
+              <span class="badge ${best >= 4 ? "green" : "neutral"}">Record : ${best !== undefined ? best + "/5" : "–"}</span>
+            </div>
+            <h4 style="font-size:.96rem;">${n.shortTitle}</h4>
+            <p style="font-size:.82rem;color:var(--ink-soft);margin-bottom:10px;">${n.subtitle}</p>
+            <button type="button" class="btn btn-soft btn-sm btn-block" data-start-nquiz="${n.id}">Tester cette notion →</button>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function startQuiz(mode, notionId = null) {
+  const questions = [];
+  if (mode === "final") {
+    for (let n = 1; n <= 6; n++) {
+      questions.push(GEN[n](1, true));
+      questions.push(GEN[n](pick([2, 3]), true));
+    }
+  } else {
+    questions.push(GEN[notionId](1, true));
+    questions.push(GEN[notionId](1, true));
+    questions.push(GEN[notionId](2, true));
+    questions.push(GEN[notionId](2, true));
+    questions.push(GEN[notionId](3, true));
+  }
+
+  quizSession = {
+    mode,
+    notionId,
+    questions: mode === "final" ? shuffle(questions) : questions,
+    index: 0,
+    score: 0,
+    answered: false,
+    byNotion: {} // notionId -> { ok, total }
+  };
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  if (!quizSession) return;
+  const s = quizSession;
+  if (s.index >= s.questions.length) {
+    renderQuizSummary();
+    return;
+  }
+
+  const q = s.questions[s.index];
+  const total = s.questions.length;
+  const pct = Math.round((s.index / total) * 100);
+  const nTitle = NOTIONS.find(n => n.id === q.notionId)?.shortTitle || "";
+
+  const area = document.getElementById("quizArea");
+  area.innerHTML = `
+    <div class="card blue">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-size:.84rem;color:var(--ink-soft);font-weight:700;">Question ${s.index + 1} / ${total} · Score : ${s.score}</span>
+        <div style="display:flex;gap:6px;">
+          <span class="badge">${nTitle}</span>
+          <button type="button" class="btn btn-soft btn-sm" id="quitQuizBtn">Quitter</button>
+        </div>
+      </div>
+
+      <div style="font-size:1.03rem;font-weight:600;margin-bottom:14px;">${q.prompt}</div>
+
+      <div id="quizChoices">
+        ${q.choices.map((c, idx) => `<button type="button" class="choice-btn" data-qchoice="${idx}">${escHTML(c.label)}</button>`).join("")}
+      </div>
+
+      <div class="feedback" id="quizFeedback"></div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-primary btn-block" id="quizNextBtn" disabled>
+          ${s.index + 1 === total ? "Voir mon bilan →" : "Question suivante →"}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderQuizSummary() {
+  const s = quizSession;
+  const total = s.questions.length;
+  const pct = Math.round((s.score / total) * 100);
+
+  if (s.mode === "final") {
+    if (STATE.bestQuizFinal === null || s.score > STATE.bestQuizFinal) {
+      STATE.bestQuizFinal = s.score;
+    }
+  } else if (s.notionId) {
+    const prev = STATE.notionQuizBest[s.notionId];
+    if (prev === undefined || s.score > prev) STATE.notionQuizBest[s.notionId] = s.score;
+  }
+  saveState();
+
+  let msg = "Continue à revoir les fiches et refais un essai, tu vas progresser ! 💪";
+  if (pct >= 85) msg = "Excellent travail ! Le chapitre est très bien maîtrisé. 🎉";
+  else if (pct >= 60) msg = "Bon niveau ! Cible encore les quelques notions ci-dessous pour viser l'excellence. 👏";
+
+  const bilanRows = Object.keys(s.byNotion).sort((a, b) => Number(a) - Number(b)).map(nid => {
+    const stat = s.byNotion[nid];
+    const notion = NOTIONS.find(n => n.id === Number(nid));
+    const ok = stat.ok === stat.total;
+    return `
+      <div class="bilan-row">
+        <div>
+          <strong>Notion ${nid} : ${notion.shortTitle}</strong>
+          <div style="font-size:.82rem;color:var(--ink-soft);">${stat.ok} / ${stat.total} réussie${stat.ok > 1 ? "s" : ""}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge ${ok ? "green" : "amber"}">${ok ? "✓ Maîtrisée" : "⚠️ À retravailler"}</span>
+          ${!ok ? `<button type="button" class="btn btn-soft btn-sm" data-nav="cours" data-notion="${nid}">Revoir</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const area = document.getElementById("quizArea");
+  area.innerHTML = `
+    <div class="card green" style="text-align:center;">
+      <span class="badge ${pct >= 60 ? "green" : "amber"}">${s.mode === "final" ? "Bilan complet du chapitre" : "Bilan de la notion"}</span>
+      <div style="font-size:2.6rem;font-weight:800;color:var(--blue);margin:8px 0 2px;">${s.score} / ${total}</div>
+      <div style="font-weight:700;color:var(--ink-soft);margin-bottom:8px;">${pct}% de réussite</div>
+      <p style="max-width:52ch;margin:0 auto 16px;">${msg}</p>
+    </div>
+
+    <div class="card plain">
+      <h3 style="margin-bottom:10px;">📊 Détail par notion</h3>
+      ${bilanRows}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="restartSameQuizBtn">🔄 Recommencer (nouvelles questions)</button>
+        <button type="button" class="btn btn-soft" id="backQuizHomeBtn">Choisir un autre quiz</button>
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById("quizArea").addEventListener("click", e => {
+  if (e.target.closest("#startFinalQuizBtn")) { startQuiz("final"); return; }
+  const nqBtn = e.target.closest("[data-start-nquiz]");
+  if (nqBtn) { startQuiz("notion", Number(nqBtn.dataset.startNquiz)); return; }
+  if (e.target.closest("#quitQuizBtn") || e.target.closest("#backQuizHomeBtn")) { renderQuizHome(); return; }
+  if (e.target.closest("#restartSameQuizBtn") && quizSession) {
+    startQuiz(quizSession.mode, quizSession.notionId);
+    return;
+  }
+  if (e.target.closest("#quizNextBtn") && quizSession) {
+    quizSession.index++;
+    quizSession.answered = false;
+    renderQuizQuestion();
+    return;
+  }
+
+  const cBtn = e.target.closest("[data-qchoice]");
+  if (cBtn && quizSession && !quizSession.answered) {
+    quizSession.answered = true;
+    const q = quizSession.questions[quizSession.index];
+    const picked = Number(cBtn.dataset.qchoice);
+    const isCorrect = q.choices[picked].correct;
+
+    if (!quizSession.byNotion[q.notionId]) quizSession.byNotion[q.notionId] = { ok: 0, total: 0 };
+    quizSession.byNotion[q.notionId].total++;
+    if (isCorrect) {
+      quizSession.score++;
+      quizSession.byNotion[q.notionId].ok++;
+    }
+
+    document.querySelectorAll("#quizChoices .choice-btn").forEach((b, i) => {
+      b.disabled = true;
+      if (q.choices[i].correct) b.classList.add("correct");
+      else if (i === picked) b.classList.add("wrong");
+    });
+
+    const fb = document.getElementById("quizFeedback");
+    fb.className = `feedback show ${isCorrect ? "ok" : "ko"}`;
+    fb.innerHTML = `<strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Incorrect."}</strong> ${escHTML(q.explain || "")}`;
+    document.getElementById("quizNextBtn").disabled = false;
+  }
+});
+
+/* ============================================================================
+   12. RENDU DE LA FICHE DE RÉVISION
+   ============================================================================ */
+function renderFiche() {
+  const host = document.getElementById("ficheContent");
+  host.innerHTML = `
+    <div class="rev-grid">
+      <div class="card blue" style="margin-bottom:0;">
+        <span class="badge">1. Vocabulaire &amp; notations</span>
+        <h3 style="margin-top:6px;">Fonction, image, antécédent</h3>
+        <ul>
+          <li>Une fonction <span class="math"><i>f</i> : <i>x</i> ↦ <i>f</i>(<i>x</i>)</span> associe à chaque <span class="math"><i>x</i> ∈ 𝒟</span> un unique réel <span class="math"><i>f</i>(<i>x</i>)</span>.</li>
+          <li><span class="math">𝒟</span> est l'<strong>ensemble de définition</strong> (attention aux valeurs qui annulent un dénominateur).</li>
+          <li>Si <span class="math"><i>f</i>(<i>a</i>) = <i>b</i></span> : <span class="math"><i>b</i></span> est <strong>l'image</strong> de <span class="math"><i>a</i></span> ; <span class="math"><i>a</i></span> est <strong>un antécédent</strong> de <span class="math"><i>b</i></span>.</li>
+        </ul>
+      </div>
+
+      <div class="card green" style="margin-bottom:0;">
+        <span class="badge green">2. Courbe représentative 𝒞f</span>
+        <h3 style="margin-top:6px;">Appartenance d'un point</h3>
+        <p>Dans un repère <span class="math">(<i>O</i> ; <i>I</i> ; <i>J</i>)</span>, <span class="math">𝒞<sub><i>f</i></sub></span> est l'ensemble des points <span class="math">(<i>x</i> ; <i>f</i>(<i>x</i>))</span>.</p>
+        <div class="formula-block">
+          <span class="math"><i>M</i>(<i>x<sub>M</sub></i> ; <i>y<sub>M</sub></i>) ∈ 𝒞<sub><i>f</i></sub> &nbsp;⟺&nbsp; <i>x<sub>M</sub></i> ∈ 𝒟 et <i>y<sub>M</sub></i> = <i>f</i>(<i>x<sub>M</sub></i>)</span>
+        </div>
+        <p style="font-size:.86rem;margin-bottom:0;"><strong>Méthode :</strong> on calcule <span class="math"><i>f</i>(<i>x<sub>M</sub></i>)</span> et on vérifie s'il est égal à <span class="math"><i>y<sub>M</sub></i></span>.</p>
+      </div>
+
+      <div class="card purple" style="margin-bottom:0;">
+        <span class="badge purple">3. Parité</span>
+        <h3 style="margin-top:6px;">Fonction paire &amp; impaire</h3>
+        <p>Condition préalable : pour tout <span class="math"><i>x</i> ∈ 𝒟</span>, on a <span class="math">−<i>x</i> ∈ 𝒟</span>.</p>
+        <ul>
+          <li><strong>Paire :</strong> <span class="math"><i>f</i>(−<i>x</i>) = <i>f</i>(<i>x</i>)</span> → courbe symétrique par rapport à <strong>l'axe des ordonnées</strong> (ex : <span class="math"><i>x</i><sup>2</sup> + 3</span>).</li>
+          <li><strong>Impaire :</strong> <span class="math"><i>f</i>(−<i>x</i>) = −<i>f</i>(<i>x</i>)</span> → courbe symétrique par rapport à <strong>l'origine</strong> (ex : <span class="math"><i>x</i><sup>3</sup></span>).</li>
+        </ul>
+      </div>
+
+      <div class="card amber" style="margin-bottom:0;">
+        <span class="badge amber">4. Cas de la fonction affine</span>
+        <h3 style="margin-top:6px;">Signe de f(x) = ax + b (a ≠ 0)</h3>
+        <p>S'annule et change de signe une fois en <span class="math"><i>x</i> = −<span class="frac"><span class="num"><i>b</i></span><span class="den"><i>a</i></span></span></span>.</p>
+        <p style="font-size:.86rem;margin-bottom:4px;"><strong>Si a &lt; 0 :</strong> <span class="sign-plus">+</span> | <span class="math">0</span> | <span class="sign-minus">−</span> &nbsp;·&nbsp; <strong>Si a &gt; 0 :</strong> <span class="sign-minus">−</span> | <span class="math">0</span> | <span class="sign-plus">+</span></p>
+        ${MATH.signTableHTML({ label: "−3<i>x</i> + 4", roots: [`<span class="frac"><span class="num">4</span><span class="den">3</span></span>`], signs: ["+", "-"] })}
+      </div>
+    </div>
+
+    <div class="card plain" style="margin-top:14px;">
+      <h3>🧭 Les 4 méthodes incontournables en contrôle</h3>
+      <ol>
+        <li><strong>Déterminer un antécédent de <i>k</i> :</strong> poser et résoudre l'équation <span class="math"><i>f</i>(<i>x</i>) = <i>k</i></span> (ex : <span class="math">−7<i>x</i> − 2 = 0 ⟹ <i>x</i> = −<span class="frac"><span class="num">2</span><span class="den">7</span></span></span>).</li>
+        <li><strong>Tester si <i>M</i>(<i>x<sub>M</sub></i> ; <i>y<sub>M</sub></i>) ∈ 𝒞<sub><i>f</i></sub> :</strong> calculer <span class="math"><i>f</i>(<i>x<sub>M</sub></i>)</span> séparément et comparer à <span class="math"><i>y<sub>M</sub></i></span>.</li>
+        <li><strong>Étudier la parité :</strong> vérifier la symétrie de <span class="math">𝒟</span>, puis exprimer <span class="math"><i>f</i>(−<i>x</i>)</span> avec des parenthèses autour de <span class="math">(−<i>x</i>)</span>. Si on ne trouve ni <span class="math"><i>f</i>(<i>x</i>)</span> ni <span class="math">−<i>f</i>(<i>x</i>)</span>, tester un contre-exemple numérique.</li>
+        <li><strong>Dresser le tableau de signes de <i>ax</i> + <i>b</i> :</strong> résoudre <span class="math"><i>ax</i> + <i>b</i> = 0</span> pour placer la racine, puis regarder le signe de <span class="math"><i>a</i></span> (à droite du 0, c'est toujours le signe de <span class="math"><i>a</i></span>).</li>
+      </ol>
+    </div>
+
+    <div class="box warn">
+      <div class="box-head"><span class="box-title">🚫 Top 4 des erreurs à éviter</span></div>
+      <ul>
+        <li>Écrire <span class="math">−<i>x</i><sup>2</sup></span> au lieu de <span class="math">(−<i>x</i>)<sup>2</sup></span> : avec <span class="math"><i>x</i> = 2</span>, <span class="math">−2<sup>2</sup> = −4</span> alors que <span class="math">(−2)<sup>2</sup> = +4</span> !</li>
+        <li>Calculer <span class="math"><i>f</i>(0)</span> quand on demande un antécédent de 0 (il faut résoudre <span class="math"><i>f</i>(<i>x</i>) = 0</span>).</li>
+        <li>Confondre sens de variation (courbe qui monte/descend) et signe (courbe au-dessus/en dessous de l'axe des abscisses).</li>
+        <li>Se tromper sur <span class="math"><i>a</i></span> quand l'expression est inversée : dans <span class="math">4 − 3<i>x</i></span>, <span class="math"><i>a</i> = −3 &lt; 0</span>.</li>
+      </ul>
+    </div>
+  `;
+}
+
+document.getElementById("printFicheBtn").addEventListener("click", () => window.print());
+
+/* ============================================================================
+   13. INITIALISATION
+   ============================================================================ */
+buildExercisePool();
+const startView = ["dashboard", "cours", "exercices", "quiz", "fiche"].includes(STATE.activeNav)
+  ? STATE.activeNav
+  : "dashboard";
+goTo(startView, STATE.activeNotion);
+
+})();
+</script>
+</body>
+</html>
